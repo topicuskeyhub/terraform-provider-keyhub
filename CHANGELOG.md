@@ -1,3 +1,9 @@
+## 2.53.0
+* Upgrade API to Topicus KeyHub version 53
+
+## 2.52.0
+* Upgrade API to Topicus KeyHub version 52
+
 ## 2.51.0
 * Upgrade API to Topicus KeyHub version 51
 * Prevent logging sensitive values (reported by kta1kri)

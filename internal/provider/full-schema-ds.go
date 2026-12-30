@@ -79,6 +79,16 @@ func dataSourceSchemaAttrsNonLinkableRO(recurse bool) map[string]dsschema.Attrib
 	schemaAttrs := make(map[string]dsschema.Attribute)
 	return schemaAttrs
 }
+func dataSourceSchemaAttrsNonLinkableWrapperRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["non_linkable_items"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsNonLinkableRO(recurse),
+		},
+		Computed: true,
+	}
+	return schemaAttrs
+}
 func dataSourceSchemaAttrsRestLink(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
 	schemaAttrs["href"] = dsschema.StringAttribute{
@@ -419,6 +429,12 @@ func dataSourceSchemaAttrsAuthAccount(recurse bool) map[string]dsschema.Attribut
 }
 func dataSourceSchemaAttrsAuthAccountEmploymentRO(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["attributes"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsAuthAccountEmploymentAttributeValueRO(recurse),
+		},
+		Computed: true,
+	}
 	schemaAttrs["code"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -426,6 +442,27 @@ func dataSourceSchemaAttrsAuthAccountEmploymentRO(recurse bool) map[string]dssch
 		Computed: true,
 	}
 	schemaAttrs["start_date"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	return schemaAttrs
+}
+func dataSourceSchemaAttrsAuthAccountEmploymentAttributeValueRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["context"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsIdentityEmploymentAttributeDefinitionRO(recurse),
+		}
+		attr.Computed = true
+		schemaAttrs["definition"] = attr
+	}
+
+	schemaAttrs["status"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["value"] = dsschema.StringAttribute{
 		Computed: true,
 	}
 	return schemaAttrs
@@ -460,6 +497,9 @@ func dataSourceSchemaAttrsAuthAccountIdentitySourceRO(recurse bool) map[string]d
 }
 func dataSourceSchemaAttrsAuthAccountIdentitySourcesRO(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["history_available"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	schemaAttrs["items"] = dsschema.ListNestedAttribute{
 		NestedObject: dsschema.NestedAttributeObject{
 			Attributes: dataSourceSchemaAttrsAuthAccountIdentitySourceRO(recurse),
@@ -1411,6 +1451,9 @@ func dataSourceSchemaAttrsClientOAuth2Client(recurse bool) map[string]dsschema.A
 	schemaAttrs["profile"] = dsschema.StringAttribute{
 		Computed: true,
 	}
+	schemaAttrs["request_uris"] = dsschema.StringAttribute{
+		Computed: true,
+	}
 	schemaAttrs["resource_uris"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -1466,6 +1509,9 @@ func dataSourceSchemaAttrsClientOAuth2ClientRO(recurse bool) map[string]dsschema
 		Computed: true,
 	}
 	schemaAttrs["profile"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["request_uris"] = dsschema.StringAttribute{
 		Computed: true,
 	}
 	schemaAttrs["resource_uris"] = dsschema.StringAttribute{
@@ -2390,6 +2436,9 @@ func dataSourceSchemaAttrsDirectoryMaintenanceDirectoryRO(recurse bool) map[stri
 }
 func dataSourceSchemaAttrsDirectoryOIDCDirectory(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["acr_required"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	schemaAttrs["acr_values"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -2431,6 +2480,9 @@ func dataSourceSchemaAttrsDirectoryOIDCDirectory(recurse bool) map[string]dssche
 }
 func dataSourceSchemaAttrsDirectoryOIDCDirectoryRO(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["acr_required"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	schemaAttrs["acr_values"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -2529,6 +2581,14 @@ func dataSourceSchemaAttrsGroupAccountGroupRO(recurse bool) map[string]dsschema.
 			stringvalidator.RegexMatches(regexp.MustCompile("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "The value must be a valid UUID"),
 		},
 	}
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsProfileAccessProfilePrimerRO(false),
+		}
+		attr.Computed = true
+		schemaAttrs["access_profile"] = attr
+	}
+
 	schemaAttrs["end_date"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -2544,6 +2604,12 @@ func dataSourceSchemaAttrsGroupAccountGroupRO(recurse bool) map[string]dsschema.
 		Computed: true,
 	}
 	schemaAttrs["provisioning_end_time"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["revocation_pending_reason"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["revocation_pending_since"] = dsschema.StringAttribute{
 		Computed: true,
 	}
 	schemaAttrs["rights"] = dsschema.StringAttribute{
@@ -2942,6 +3008,14 @@ func dataSourceSchemaAttrsGroupGroupAccount(recurse bool) map[string]dsschema.At
 	}
 	{
 		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsProfileAccessProfilePrimerRO(false),
+		}
+		attr.Computed = true
+		schemaAttrs["access_profile"] = attr
+	}
+
+	{
+		attr := dsschema.SingleNestedAttribute{
 			Attributes: dataSourceSchemaAttrsDirectoryAccountDirectoryPrimerRO(false),
 		}
 		attr.Computed = true
@@ -2964,6 +3038,12 @@ func dataSourceSchemaAttrsGroupGroupAccount(recurse bool) map[string]dsschema.At
 		Computed: true,
 	}
 	schemaAttrs["provisioning_permission_end_time"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["revocation_pending_reason"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["revocation_pending_since"] = dsschema.StringAttribute{
 		Computed: true,
 	}
 	schemaAttrs["rights"] = dsschema.StringAttribute{
@@ -3027,6 +3107,14 @@ func dataSourceSchemaAttrsGroupGroupAccountRO(recurse bool) map[string]dsschema.
 	}
 	{
 		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsProfileAccessProfilePrimerRO(false),
+		}
+		attr.Computed = true
+		schemaAttrs["access_profile"] = attr
+	}
+
+	{
+		attr := dsschema.SingleNestedAttribute{
 			Attributes: dataSourceSchemaAttrsDirectoryAccountDirectoryPrimerRO(false),
 		}
 		attr.Computed = true
@@ -3049,6 +3137,12 @@ func dataSourceSchemaAttrsGroupGroupAccountRO(recurse bool) map[string]dsschema.
 		Computed: true,
 	}
 	schemaAttrs["provisioning_permission_end_time"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["revocation_pending_reason"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["revocation_pending_since"] = dsschema.StringAttribute{
 		Computed: true,
 	}
 	schemaAttrs["rights"] = dsschema.StringAttribute{
@@ -4548,10 +4642,24 @@ func dataSourceSchemaAttrsIdentityAccountAttributeRuleRO(recurse bool) map[strin
 	schemaAttrs["default_value"] = dsschema.StringAttribute{
 		Computed: true,
 	}
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsIdentityEmploymentAttributeDefinitionPrimerRO(false),
+		}
+		attr.Computed = true
+		schemaAttrs["employment_attribute"] = attr
+	}
+
+	schemaAttrs["employment_field"] = dsschema.StringAttribute{
+		Computed: true,
+	}
 	schemaAttrs["exclusive"] = dsschema.BoolAttribute{
 		Computed: true,
 	}
 	schemaAttrs["priority_directory"] = dsschema.Int64Attribute{
+		Computed: true,
+	}
+	schemaAttrs["priority_employment"] = dsschema.Int64Attribute{
 		Computed: true,
 	}
 	schemaAttrs["priority_external_source"] = dsschema.Int64Attribute{
@@ -4582,6 +4690,102 @@ func dataSourceSchemaAttrsIdentityAccountAttributeRuleLinkableWrapperRO(recurse 
 	return schemaAttrs
 }
 func dataSourceSchemaAttrsIdentityAccountAttributeRule_additionalObjectsRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsAuditInfoRO(recurse),
+		}
+		attr.Computed = true
+		schemaAttrs["audit"] = attr
+	}
+
+	return schemaAttrs
+}
+func dataSourceSchemaAttrsIdentityEmploymentAttributeDefinitionRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	if recurse {
+		schemaAttrs["additional"] = dsschema.ListAttribute{
+			ElementType: types.StringType,
+			Optional:    true,
+			Validators: []validator.List{
+				listvalidator.ValueStringsAre(stringvalidator.OneOf(
+					"audit",
+				)),
+			},
+		}
+	}
+	if recurse {
+		maps.Copy(schemaAttrs, dataSourceSchemaAttrsIdentityEmploymentAttributeDefinition_additionalObjectsRO(false))
+
+	}
+	schemaAttrs["links"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsRestLinkRO(recurse),
+		},
+		Computed: true,
+	}
+	schemaAttrs["permissions"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsAuthPermissionRO(recurse),
+		},
+		Computed: true,
+	}
+	schemaAttrs["name"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["uuid"] = dsschema.StringAttribute{
+		Required: recurse,
+		Computed: !recurse,
+		Validators: []validator.String{
+			stringvalidator.UTF8LengthBetween(0, 36),
+			stringvalidator.RegexMatches(regexp.MustCompile("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "The value must be a valid UUID"),
+		},
+	}
+	schemaAttrs["format"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["list"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
+	schemaAttrs["properties"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsIdentityAccountAttributeDefinitionPropertyRO(false),
+		},
+		Computed: true,
+	}
+	schemaAttrs["property_handling"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	return schemaAttrs
+}
+func dataSourceSchemaAttrsIdentityEmploymentAttributeDefinitionPrimerRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["links"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsRestLinkRO(recurse),
+		},
+		Computed: true,
+	}
+	schemaAttrs["permissions"] = dsschema.ListNestedAttribute{
+		NestedObject: dsschema.NestedAttributeObject{
+			Attributes: dataSourceSchemaAttrsAuthPermissionRO(recurse),
+		},
+		Computed: true,
+	}
+	schemaAttrs["name"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["uuid"] = dsschema.StringAttribute{
+		Required: recurse,
+		Computed: !recurse,
+		Validators: []validator.String{
+			stringvalidator.UTF8LengthBetween(0, 36),
+			stringvalidator.RegexMatches(regexp.MustCompile("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "The value must be a valid UUID"),
+		},
+	}
+	return schemaAttrs
+}
+func dataSourceSchemaAttrsIdentityEmploymentAttributeDefinition_additionalObjectsRO(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
 	{
 		attr := dsschema.SingleNestedAttribute{
@@ -4727,6 +4931,14 @@ func dataSourceSchemaAttrsItsmItsmSystemRO(recurse bool) map[string]dsschema.Att
 		schemaAttrs["trusted_certificate"] = attr
 	}
 
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsItsmItsmSystem_workflowMaxAgeRO(false),
+		}
+		attr.Computed = true
+		schemaAttrs["workflow_max_age"] = attr
+	}
+
 	return schemaAttrs
 }
 func dataSourceSchemaAttrsItsmItsmSystemLinkableWrapperRO(recurse bool) map[string]dsschema.Attribute {
@@ -4793,6 +5005,19 @@ func dataSourceSchemaAttrsItsmItsmSystem_additionalObjectsRO(recurse bool) map[s
 		schemaAttrs["audit"] = attr
 	}
 
+	return schemaAttrs
+}
+func dataSourceSchemaAttrsItsmItsmSystem_workflowMaxAgeRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	schemaAttrs["days"] = dsschema.Int64Attribute{
+		Computed: true,
+	}
+	schemaAttrs["months"] = dsschema.Int64Attribute{
+		Computed: true,
+	}
+	schemaAttrs["years"] = dsschema.Int64Attribute{
+		Computed: true,
+	}
 	return schemaAttrs
 }
 func dataSourceSchemaAttrsItsmItsmWorkflowTypeRO(recurse bool) map[string]dsschema.Attribute {
@@ -5230,6 +5455,9 @@ func dataSourceSchemaAttrsMiscAttributeCustomization(recurse bool) map[string]ds
 	schemaAttrs["name"] = dsschema.StringAttribute{
 		Computed: true,
 	}
+	schemaAttrs["omit"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	schemaAttrs["script"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -5248,6 +5476,9 @@ func dataSourceSchemaAttrsMiscAttributeCustomizationRO(recurse bool) map[string]
 	schemaAttrs["name"] = dsschema.StringAttribute{
 		Computed: true,
 	}
+	schemaAttrs["omit"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	schemaAttrs["script"] = dsschema.StringAttribute{
 		Computed: true,
 	}
@@ -5255,6 +5486,21 @@ func dataSourceSchemaAttrsMiscAttributeCustomizationRO(recurse bool) map[string]
 }
 func dataSourceSchemaAttrsOrganizationClientApplicationOrganizationalUnitRO(recurse bool) map[string]dsschema.Attribute {
 	schemaAttrs := make(map[string]dsschema.Attribute)
+	if recurse {
+		schemaAttrs["additional"] = dsschema.ListAttribute{
+			ElementType: types.StringType,
+			Optional:    true,
+			Validators: []validator.List{
+				listvalidator.ValueStringsAre(stringvalidator.OneOf(
+					"audit",
+				)),
+			},
+		}
+	}
+	if recurse {
+		maps.Copy(schemaAttrs, dataSourceSchemaAttrsOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(false))
+
+	}
 	schemaAttrs["links"] = dsschema.ListNestedAttribute{
 		NestedObject: dsschema.NestedAttributeObject{
 			Attributes: dataSourceSchemaAttrsRestLinkRO(recurse),
@@ -5288,6 +5534,18 @@ func dataSourceSchemaAttrsOrganizationClientApplicationOrganizationalUnitLinkabl
 		},
 		Computed: true,
 	}
+	return schemaAttrs
+}
+func dataSourceSchemaAttrsOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(recurse bool) map[string]dsschema.Attribute {
+	schemaAttrs := make(map[string]dsschema.Attribute)
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsAuditInfoRO(recurse),
+		}
+		attr.Computed = true
+		schemaAttrs["audit"] = attr
+	}
+
 	return schemaAttrs
 }
 func dataSourceSchemaAttrsOrganizationOrganizationalUnit(recurse bool) map[string]dsschema.Attribute {
@@ -5876,7 +6134,7 @@ func dataSourceSchemaAttrsProfileAccessProfileGroupRO(recurse bool) map[string]d
 			Optional:    true,
 			Validators: []validator.List{
 				listvalidator.ValueStringsAre(stringvalidator.OneOf(
-					"audit",
+					"audit", "pendingRevocations",
 				)),
 			},
 		}
@@ -5913,6 +6171,9 @@ func dataSourceSchemaAttrsProfileAccessProfileGroupRO(recurse bool) map[string]d
 		schemaAttrs["group"] = attr
 	}
 
+	schemaAttrs["revocation"] = dsschema.StringAttribute{
+		Computed: true,
+	}
 	return schemaAttrs
 }
 func dataSourceSchemaAttrsProfileAccessProfileGroupLinkableWrapperRO(recurse bool) map[string]dsschema.Attribute {
@@ -5933,6 +6194,14 @@ func dataSourceSchemaAttrsProfileAccessProfileGroup_additionalObjectsRO(recurse 
 		}
 		attr.Computed = true
 		schemaAttrs["audit"] = attr
+	}
+
+	{
+		attr := dsschema.SingleNestedAttribute{
+			Attributes: dataSourceSchemaAttrsNonLinkableWrapperRO(recurse),
+		}
+		attr.Computed = true
+		schemaAttrs["pending_revocations"] = attr
 	}
 
 	return schemaAttrs
@@ -6842,6 +7111,9 @@ func dataSourceSchemaAttrsProvisioningProvisionedAzureTenant(recurse bool) map[s
 	schemaAttrs["tenant"] = dsschema.StringAttribute{
 		Computed: true,
 	}
+	schemaAttrs["upload_teams_direct_routing_numbers"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	return schemaAttrs
 }
 func dataSourceSchemaAttrsProvisioningProvisionedAzureTenantRO(recurse bool) map[string]dsschema.Attribute {
@@ -6863,6 +7135,9 @@ func dataSourceSchemaAttrsProvisioningProvisionedAzureTenantRO(recurse bool) map
 		Computed: true,
 	}
 	schemaAttrs["tenant"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["upload_teams_direct_routing_numbers"] = dsschema.BoolAttribute{
 		Computed: true,
 	}
 	return schemaAttrs
@@ -7257,6 +7532,9 @@ func dataSourceSchemaAttrsProvisioningProvisionedSCIM(recurse bool) map[string]d
 	schemaAttrs["connector_target_url"] = dsschema.StringAttribute{
 		Computed: true,
 	}
+	schemaAttrs["create_inactive_users_supported"] = dsschema.BoolAttribute{
+		Computed: true,
+	}
 	schemaAttrs["cursor_based_pagination"] = dsschema.BoolAttribute{
 		Computed: true,
 	}
@@ -7346,6 +7624,9 @@ func dataSourceSchemaAttrsProvisioningProvisionedSCIMRO(recurse bool) map[string
 		Computed: true,
 	}
 	schemaAttrs["connector_target_url"] = dsschema.StringAttribute{
+		Computed: true,
+	}
+	schemaAttrs["create_inactive_users_supported"] = dsschema.BoolAttribute{
 		Computed: true,
 	}
 	schemaAttrs["cursor_based_pagination"] = dsschema.BoolAttribute{
@@ -8543,9 +8824,6 @@ func dataSourceSchemaAttrsVaultPasswordMetadataRO(recurse bool) map[string]dssch
 		Computed: true,
 	}
 	schemaAttrs["duplicate"] = dsschema.BoolAttribute{
-		Computed: true,
-	}
-	schemaAttrs["hash"] = dsschema.StringAttribute{
 		Computed: true,
 	}
 	schemaAttrs["length"] = dsschema.Int64Attribute{

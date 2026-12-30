@@ -986,6 +986,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--ldap_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--ldap_client--attributes--attribute_definition"></a>
@@ -1143,6 +1144,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--oauth2_client--shared_secret))
@@ -1167,6 +1169,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--oauth2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--oauth2_client--attributes--attribute_definition"></a>
@@ -1388,6 +1391,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--saml2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--saml2_client--attributes--attribute_definition"></a>

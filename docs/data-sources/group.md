@@ -97,6 +97,7 @@ data "keyhub_group" "group_from_keyhub" {
 
 Read-Only:
 
+- `access_profile` (Attributes) (see [below for nested schema](#nestedatt--accounts--access_profile))
 - `directory` (Attributes) (see [below for nested schema](#nestedatt--accounts--directory))
 - `disconnected_nested` (Boolean)
 - `display_name` (String)
@@ -108,12 +109,47 @@ Read-Only:
 - `permissions` (Attributes List) (see [below for nested schema](#nestedatt--accounts--permissions))
 - `provisioning_end_time` (String)
 - `provisioning_permission_end_time` (String)
+- `revocation_pending_reason` (String)
+- `revocation_pending_since` (String)
 - `rights` (String)
 - `two_factor_status` (String)
 - `username` (String)
 - `uuid` (String)
 - `validity` (String)
 - `visible_for_provisioning` (Boolean)
+
+<a id="nestedatt--accounts--access_profile"></a>
+### Nested Schema for `accounts.access_profile`
+
+Read-Only:
+
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--accounts--access_profile--links))
+- `name` (String)
+- `permissions` (Attributes List) (see [below for nested schema](#nestedatt--accounts--access_profile--permissions))
+- `uuid` (String)
+
+<a id="nestedatt--accounts--access_profile--links"></a>
+### Nested Schema for `accounts.access_profile.links`
+
+Read-Only:
+
+- `href` (String)
+- `id` (Number)
+- `rel` (String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--accounts--access_profile--permissions"></a>
+### Nested Schema for `accounts.access_profile.permissions`
+
+Read-Only:
+
+- `full` (String)
+- `instances` (List of String)
+- `operations` (Set of String)
+- `type_escaped` (String)
+
+
 
 <a id="nestedatt--accounts--directory"></a>
 ### Nested Schema for `accounts.directory`
@@ -213,6 +249,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_clients--ldap_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_clients--ldap_client--attributes--attribute_definition"></a>
@@ -370,6 +407,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--administered_clients--oauth2_client--shared_secret))
@@ -394,6 +432,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_clients--oauth2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_clients--oauth2_client--attributes--attribute_definition"></a>
@@ -582,6 +621,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_clients--saml2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_clients--saml2_client--attributes--attribute_definition"></a>
@@ -727,6 +767,7 @@ Read-Only:
 - `tls` (String)
 - `trusted_certificate` (Attributes) (see [below for nested schema](#nestedatt--administered_itsm_systems--trusted_certificate))
 - `uuid` (String)
+- `workflow_max_age` (Attributes) (see [below for nested schema](#nestedatt--administered_itsm_systems--workflow_max_age))
 
 <a id="nestedatt--administered_itsm_systems--links"></a>
 ### Nested Schema for `administered_itsm_systems.links`
@@ -959,6 +1000,16 @@ Read-Only:
 
 
 
+<a id="nestedatt--administered_itsm_systems--workflow_max_age"></a>
+### Nested Schema for `administered_itsm_systems.workflow_max_age`
+
+Read-Only:
+
+- `days` (Number)
+- `months` (Number)
+- `years` (Number)
+
+
 
 <a id="nestedatt--administered_systems"></a>
 ### Nested Schema for `administered_systems`
@@ -1031,6 +1082,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--abstract_provisioned_ldap--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--abstract_provisioned_ldap--attributes--attribute_definition"></a>
@@ -1608,6 +1660,7 @@ Read-Only:
 - `client_secret` (String, Sensitive)
 - `idp_domain` (String)
 - `tenant` (String)
+- `upload_teams_direct_routing_numbers` (Boolean)
 
 <a id="nestedatt--administered_systems--provisioned_azure_tenant--attributes"></a>
 ### Nested Schema for `administered_systems.provisioned_azure_tenant.attributes`
@@ -1616,6 +1669,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_azure_tenant--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--provisioned_azure_tenant--attributes--attribute_definition"></a>
@@ -1717,6 +1771,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_internal_ldap--client--ldap_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--provisioned_internal_ldap--client--ldap_client--attributes--attribute_definition"></a>
@@ -1874,6 +1929,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_internal_ldap--client--oauth2_client--shared_secret))
@@ -1898,6 +1954,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_internal_ldap--client--oauth2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--provisioned_internal_ldap--client--oauth2_client--attributes--attribute_definition"></a>
@@ -2086,6 +2143,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_internal_ldap--client--saml2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--provisioned_internal_ldap--client--saml2_client--attributes--attribute_definition"></a>
@@ -2377,6 +2435,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_ldap_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--provisioned_ldap_directory--attributes--attribute_definition"></a>
@@ -2786,6 +2845,7 @@ Read-Only:
 - `connector_authentication` (String, Sensitive)
 - `connector_configuration` (String)
 - `connector_target_url` (String)
+- `create_inactive_users_supported` (Boolean)
 - `cursor_based_pagination` (Boolean)
 - `custom_header_name` (String)
 - `custom_header_value` (String, Sensitive)
@@ -2811,6 +2871,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--administered_systems--provisioned_scim--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--administered_systems--provisioned_scim--attributes--attribute_definition"></a>
@@ -2980,6 +3041,7 @@ Read-Only:
 
 Read-Only:
 
+- `access_profile` (Attributes) (see [below for nested schema](#nestedatt--admins--access_profile))
 - `directory` (Attributes) (see [below for nested schema](#nestedatt--admins--directory))
 - `disconnected_nested` (Boolean)
 - `display_name` (String)
@@ -2991,12 +3053,47 @@ Read-Only:
 - `permissions` (Attributes List) (see [below for nested schema](#nestedatt--admins--permissions))
 - `provisioning_end_time` (String)
 - `provisioning_permission_end_time` (String)
+- `revocation_pending_reason` (String)
+- `revocation_pending_since` (String)
 - `rights` (String)
 - `two_factor_status` (String)
 - `username` (String)
 - `uuid` (String)
 - `validity` (String)
 - `visible_for_provisioning` (Boolean)
+
+<a id="nestedatt--admins--access_profile"></a>
+### Nested Schema for `admins.access_profile`
+
+Read-Only:
+
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--admins--access_profile--links))
+- `name` (String)
+- `permissions` (Attributes List) (see [below for nested schema](#nestedatt--admins--access_profile--permissions))
+- `uuid` (String)
+
+<a id="nestedatt--admins--access_profile--links"></a>
+### Nested Schema for `admins.access_profile.links`
+
+Read-Only:
+
+- `href` (String)
+- `id` (Number)
+- `rel` (String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--admins--access_profile--permissions"></a>
+### Nested Schema for `admins.access_profile.permissions`
+
+Read-Only:
+
+- `full` (String)
+- `instances` (List of String)
+- `operations` (Set of String)
+- `type_escaped` (String)
+
+
 
 <a id="nestedatt--admins--directory"></a>
 ### Nested Schema for `admins.directory`
@@ -3992,6 +4089,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--client_permissions--client--shared_secret))
@@ -4016,6 +4114,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--client_permissions--client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--client_permissions--client--attributes--attribute_definition"></a>
@@ -4621,6 +4720,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--abstract_provisioned_ldap--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--abstract_provisioned_ldap--attributes--attribute_definition"></a>
@@ -5198,6 +5298,7 @@ Read-Only:
 - `client_secret` (String, Sensitive)
 - `idp_domain` (String)
 - `tenant` (String)
+- `upload_teams_direct_routing_numbers` (Boolean)
 
 <a id="nestedatt--content_administered_systems--provisioned_azure_tenant--attributes"></a>
 ### Nested Schema for `content_administered_systems.provisioned_azure_tenant.attributes`
@@ -5206,6 +5307,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_azure_tenant--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--provisioned_azure_tenant--attributes--attribute_definition"></a>
@@ -5307,6 +5409,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_internal_ldap--client--ldap_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--provisioned_internal_ldap--client--ldap_client--attributes--attribute_definition"></a>
@@ -5464,6 +5567,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_internal_ldap--client--oauth2_client--shared_secret))
@@ -5488,6 +5592,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_internal_ldap--client--oauth2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--provisioned_internal_ldap--client--oauth2_client--attributes--attribute_definition"></a>
@@ -5676,6 +5781,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_internal_ldap--client--saml2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--provisioned_internal_ldap--client--saml2_client--attributes--attribute_definition"></a>
@@ -5967,6 +6073,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_ldap_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--provisioned_ldap_directory--attributes--attribute_definition"></a>
@@ -6376,6 +6483,7 @@ Read-Only:
 - `connector_authentication` (String, Sensitive)
 - `connector_configuration` (String)
 - `connector_target_url` (String)
+- `create_inactive_users_supported` (Boolean)
 - `cursor_based_pagination` (Boolean)
 - `custom_header_name` (String)
 - `custom_header_value` (String, Sensitive)
@@ -6401,6 +6509,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--content_administered_systems--provisioned_scim--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--content_administered_systems--provisioned_scim--attributes--attribute_definition"></a>
@@ -6927,6 +7036,7 @@ Read-Only:
 
 Read-Only:
 
+- `access_profile` (Attributes) (see [below for nested schema](#nestedatt--myaccount--access_profile))
 - `directory` (Attributes) (see [below for nested schema](#nestedatt--myaccount--directory))
 - `disconnected_nested` (Boolean)
 - `display_name` (String)
@@ -6938,12 +7048,47 @@ Read-Only:
 - `permissions` (Attributes List) (see [below for nested schema](#nestedatt--myaccount--permissions))
 - `provisioning_end_time` (String)
 - `provisioning_permission_end_time` (String)
+- `revocation_pending_reason` (String)
+- `revocation_pending_since` (String)
 - `rights` (String)
 - `two_factor_status` (String)
 - `username` (String)
 - `uuid` (String)
 - `validity` (String)
 - `visible_for_provisioning` (Boolean)
+
+<a id="nestedatt--myaccount--access_profile"></a>
+### Nested Schema for `myaccount.access_profile`
+
+Read-Only:
+
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--myaccount--access_profile--links))
+- `name` (String)
+- `permissions` (Attributes List) (see [below for nested schema](#nestedatt--myaccount--access_profile--permissions))
+- `uuid` (String)
+
+<a id="nestedatt--myaccount--access_profile--links"></a>
+### Nested Schema for `myaccount.access_profile.links`
+
+Read-Only:
+
+- `href` (String)
+- `id` (Number)
+- `rel` (String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--myaccount--access_profile--permissions"></a>
+### Nested Schema for `myaccount.access_profile.permissions`
+
+Read-Only:
+
+- `full` (String)
+- `instances` (List of String)
+- `operations` (Set of String)
+- `type_escaped` (String)
+
+
 
 <a id="nestedatt--myaccount--directory"></a>
 ### Nested Schema for `myaccount.directory`
@@ -7009,6 +7154,7 @@ Read-Only:
 
 Read-Only:
 
+- `access_profile` (Attributes) (see [below for nested schema](#nestedatt--mydelegatedaccount--access_profile))
 - `directory` (Attributes) (see [below for nested schema](#nestedatt--mydelegatedaccount--directory))
 - `disconnected_nested` (Boolean)
 - `display_name` (String)
@@ -7020,12 +7166,47 @@ Read-Only:
 - `permissions` (Attributes List) (see [below for nested schema](#nestedatt--mydelegatedaccount--permissions))
 - `provisioning_end_time` (String)
 - `provisioning_permission_end_time` (String)
+- `revocation_pending_reason` (String)
+- `revocation_pending_since` (String)
 - `rights` (String)
 - `two_factor_status` (String)
 - `username` (String)
 - `uuid` (String)
 - `validity` (String)
 - `visible_for_provisioning` (Boolean)
+
+<a id="nestedatt--mydelegatedaccount--access_profile"></a>
+### Nested Schema for `mydelegatedaccount.access_profile`
+
+Read-Only:
+
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--mydelegatedaccount--access_profile--links))
+- `name` (String)
+- `permissions` (Attributes List) (see [below for nested schema](#nestedatt--mydelegatedaccount--access_profile--permissions))
+- `uuid` (String)
+
+<a id="nestedatt--mydelegatedaccount--access_profile--links"></a>
+### Nested Schema for `mydelegatedaccount.access_profile.links`
+
+Read-Only:
+
+- `href` (String)
+- `id` (Number)
+- `rel` (String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--mydelegatedaccount--access_profile--permissions"></a>
+### Nested Schema for `mydelegatedaccount.access_profile.permissions`
+
+Read-Only:
+
+- `full` (String)
+- `instances` (List of String)
+- `operations` (Set of String)
+- `type_escaped` (String)
+
+
 
 <a id="nestedatt--mydelegatedaccount--directory"></a>
 ### Nested Schema for `mydelegatedaccount.directory`
@@ -7439,6 +7620,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_clients--ldap_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_clients--ldap_client--attributes--attribute_definition"></a>
@@ -7596,6 +7778,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--owned_clients--oauth2_client--shared_secret))
@@ -7620,6 +7803,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_clients--oauth2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_clients--oauth2_client--attributes--attribute_definition"></a>
@@ -7808,6 +7992,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_clients--saml2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_clients--saml2_client--attributes--attribute_definition"></a>
@@ -8160,6 +8345,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_directories--ldap_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_directories--ldap_directory--attributes--attribute_definition"></a>
@@ -8355,6 +8541,7 @@ Read-Only:
 
 Read-Only:
 
+- `acr_required` (Boolean)
 - `acr_values` (String)
 - `attributes` (Attributes List) (see [below for nested schema](#nestedatt--owned_directories--oidc_directory--attributes))
 - `client_id` (String)
@@ -8374,6 +8561,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_directories--oidc_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_directories--oidc_directory--attributes--attribute_definition"></a>
@@ -8581,6 +8769,7 @@ Read-Only:
 - `tls` (String)
 - `trusted_certificate` (Attributes) (see [below for nested schema](#nestedatt--owned_itsm_systems--trusted_certificate))
 - `uuid` (String)
+- `workflow_max_age` (Attributes) (see [below for nested schema](#nestedatt--owned_itsm_systems--workflow_max_age))
 
 <a id="nestedatt--owned_itsm_systems--links"></a>
 ### Nested Schema for `owned_itsm_systems.links`
@@ -8811,6 +9000,16 @@ Read-Only:
 - `operations` (Set of String)
 - `type_escaped` (String)
 
+
+
+<a id="nestedatt--owned_itsm_systems--workflow_max_age"></a>
+### Nested Schema for `owned_itsm_systems.workflow_max_age`
+
+Read-Only:
+
+- `days` (Number)
+- `months` (Number)
+- `years` (Number)
 
 
 
@@ -9544,6 +9743,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--abstract_provisioned_ldap--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--abstract_provisioned_ldap--attributes--attribute_definition"></a>
@@ -10121,6 +10321,7 @@ Read-Only:
 - `client_secret` (String, Sensitive)
 - `idp_domain` (String)
 - `tenant` (String)
+- `upload_teams_direct_routing_numbers` (Boolean)
 
 <a id="nestedatt--owned_systems--provisioned_azure_tenant--attributes"></a>
 ### Nested Schema for `owned_systems.provisioned_azure_tenant.attributes`
@@ -10129,6 +10330,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_azure_tenant--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--provisioned_azure_tenant--attributes--attribute_definition"></a>
@@ -10230,6 +10432,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_internal_ldap--client--ldap_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--provisioned_internal_ldap--client--ldap_client--attributes--attribute_definition"></a>
@@ -10387,6 +10590,7 @@ Read-Only:
 - `id_token_claims` (String)
 - `initiate_login_uri` (String)
 - `profile` (String)
+- `request_uris` (String)
 - `resource_uris` (String)
 - `share_secret_in_vault` (Boolean)
 - `shared_secret` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_internal_ldap--client--oauth2_client--shared_secret))
@@ -10411,6 +10615,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_internal_ldap--client--oauth2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--provisioned_internal_ldap--client--oauth2_client--attributes--attribute_definition"></a>
@@ -10599,6 +10804,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_internal_ldap--client--saml2_client--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--provisioned_internal_ldap--client--saml2_client--attributes--attribute_definition"></a>
@@ -10890,6 +11096,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_ldap_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--provisioned_ldap_directory--attributes--attribute_definition"></a>
@@ -11299,6 +11506,7 @@ Read-Only:
 - `connector_authentication` (String, Sensitive)
 - `connector_configuration` (String)
 - `connector_target_url` (String)
+- `create_inactive_users_supported` (Boolean)
 - `cursor_based_pagination` (Boolean)
 - `custom_header_name` (String)
 - `custom_header_value` (String, Sensitive)
@@ -11324,6 +11532,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--owned_systems--provisioned_scim--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--owned_systems--provisioned_scim--attributes--attribute_definition"></a>

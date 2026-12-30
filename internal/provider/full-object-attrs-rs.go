@@ -57,6 +57,12 @@ func objectAttrsTypeRSRONonLinkableRO(recurse bool) map[string]attr.Type {
 	return objectAttrs
 }
 
+func objectAttrsTypeRSRONonLinkableWrapperRO(recurse bool) map[string]attr.Type {
+	objectAttrs := make(map[string]attr.Type)
+	objectAttrs["non_linkable_items"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSRONonLinkableRO(recurse)}}
+	return objectAttrs
+}
+
 func objectAttrsTypeRSRestLink(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["href"] = types.StringType
@@ -425,6 +431,7 @@ func objectAttrsTypeRSClientOAuth2Client(recurse bool) map[string]attr.Type {
 	objectAttrs["id_token_claims"] = types.StringType
 	objectAttrs["initiate_login_uri"] = types.StringType
 	objectAttrs["profile"] = types.StringType
+	objectAttrs["request_uris"] = types.StringType
 	objectAttrs["resource_uris"] = types.StringType
 	objectAttrs["share_secret_in_vault"] = types.BoolType
 	objectAttrs["shared_secret"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROVaultVaultRecordPrimerRO(recurse)}
@@ -444,6 +451,7 @@ func objectAttrsTypeRSROClientOAuth2ClientRO(recurse bool) map[string]attr.Type 
 	objectAttrs["id_token_claims"] = types.StringType
 	objectAttrs["initiate_login_uri"] = types.StringType
 	objectAttrs["profile"] = types.StringType
+	objectAttrs["request_uris"] = types.StringType
 	objectAttrs["resource_uris"] = types.StringType
 	objectAttrs["share_secret_in_vault"] = types.BoolType
 	objectAttrs["shared_secret"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROVaultVaultRecordPrimerRO(recurse)}
@@ -676,6 +684,7 @@ func objectAttrsTypeRSRODirectoryMaintenanceDirectoryRO(recurse bool) map[string
 
 func objectAttrsTypeRSRODirectoryOIDCDirectoryRO(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
+	objectAttrs["acr_required"] = types.BoolType
 	objectAttrs["acr_values"] = types.StringType
 	objectAttrs["attributes"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSROMiscAttributeCustomizationRO(recurse)}}
 	objectAttrs["client_id"] = types.StringType
@@ -850,6 +859,7 @@ func objectAttrsTypeRSGroupGroupAccount(recurse bool) map[string]attr.Type {
 		objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(false)}
 	}
 	objectAttrs["uuid"] = types.StringType
+	objectAttrs["access_profile"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROProfileAccessProfilePrimerRO(false)}
 	objectAttrs["directory"] = types.ObjectType{AttrTypes: objectAttrsTypeRSRODirectoryAccountDirectoryPrimerRO(false)}
 	objectAttrs["disconnected_nested"] = types.BoolType
 	objectAttrs["end_date"] = types.StringType
@@ -857,6 +867,8 @@ func objectAttrsTypeRSGroupGroupAccount(recurse bool) map[string]attr.Type {
 	objectAttrs["nested"] = types.BoolType
 	objectAttrs["provisioning_end_time"] = types.StringType
 	objectAttrs["provisioning_permission_end_time"] = types.StringType
+	objectAttrs["revocation_pending_reason"] = types.StringType
+	objectAttrs["revocation_pending_since"] = types.StringType
 	objectAttrs["rights"] = types.StringType
 	objectAttrs["two_factor_status"] = types.StringType
 	objectAttrs["visible_for_provisioning"] = types.BoolType
@@ -872,6 +884,7 @@ func objectAttrsTypeRSROGroupGroupAccountRO(recurse bool) map[string]attr.Type {
 		objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(false)}
 	}
 	objectAttrs["uuid"] = types.StringType
+	objectAttrs["access_profile"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROProfileAccessProfilePrimerRO(false)}
 	objectAttrs["directory"] = types.ObjectType{AttrTypes: objectAttrsTypeRSRODirectoryAccountDirectoryPrimerRO(false)}
 	objectAttrs["disconnected_nested"] = types.BoolType
 	objectAttrs["end_date"] = types.StringType
@@ -879,6 +892,8 @@ func objectAttrsTypeRSROGroupGroupAccountRO(recurse bool) map[string]attr.Type {
 	objectAttrs["nested"] = types.BoolType
 	objectAttrs["provisioning_end_time"] = types.StringType
 	objectAttrs["provisioning_permission_end_time"] = types.StringType
+	objectAttrs["revocation_pending_reason"] = types.StringType
+	objectAttrs["revocation_pending_since"] = types.StringType
 	objectAttrs["rights"] = types.StringType
 	objectAttrs["two_factor_status"] = types.StringType
 	objectAttrs["visible_for_provisioning"] = types.BoolType
@@ -1370,8 +1385,11 @@ func objectAttrsTypeRSROIdentityAccountAttributeRuleRO(recurse bool) map[string]
 	objectAttrs["allow_self_service"] = types.BoolType
 	objectAttrs["attribute"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROIdentityAccountAttributeDefinitionRO(false)}
 	objectAttrs["default_value"] = types.StringType
+	objectAttrs["employment_attribute"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROIdentityEmploymentAttributeDefinitionPrimerRO(false)}
+	objectAttrs["employment_field"] = types.StringType
 	objectAttrs["exclusive"] = types.BoolType
 	objectAttrs["priority_directory"] = types.Int64Type
+	objectAttrs["priority_employment"] = types.Int64Type
 	objectAttrs["priority_external_source"] = types.Int64Type
 	objectAttrs["priority_formula"] = types.Int64Type
 	objectAttrs["priority_scim"] = types.Int64Type
@@ -1389,6 +1407,15 @@ func objectAttrsTypeRSROIdentityAccountAttributeRuleLinkableWrapperRO(recurse bo
 func objectAttrsTypeRSROIdentityAccountAttributeRule_additionalObjectsRO(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(recurse)}
+	return objectAttrs
+}
+
+func objectAttrsTypeRSROIdentityEmploymentAttributeDefinitionPrimerRO(recurse bool) map[string]attr.Type {
+	objectAttrs := make(map[string]attr.Type)
+	objectAttrs["links"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSRORestLinkRO(recurse)}}
+	objectAttrs["permissions"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSROAuthPermissionRO(recurse)}}
+	objectAttrs["name"] = types.StringType
+	objectAttrs["uuid"] = types.StringType
 	return objectAttrs
 }
 
@@ -1416,6 +1443,7 @@ func objectAttrsTypeRSROItsmItsmSystemRO(recurse bool) map[string]attr.Type {
 	objectAttrs["technical_administrator"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROGroupGroupPrimerRO(false)}
 	objectAttrs["tls"] = types.StringType
 	objectAttrs["trusted_certificate"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROCertificateCertificatePrimerRO(false)}
+	objectAttrs["workflow_max_age"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROItsmItsmSystem_workflowMaxAgeRO(false)}
 	return objectAttrs
 }
 
@@ -1441,6 +1469,14 @@ func objectAttrsTypeRSROItsmItsmSystemPrimerRO(recurse bool) map[string]attr.Typ
 func objectAttrsTypeRSROItsmItsmSystem_additionalObjectsRO(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(recurse)}
+	return objectAttrs
+}
+
+func objectAttrsTypeRSROItsmItsmSystem_workflowMaxAgeRO(recurse bool) map[string]attr.Type {
+	objectAttrs := make(map[string]attr.Type)
+	objectAttrs["days"] = types.Int64Type
+	objectAttrs["months"] = types.Int64Type
+	objectAttrs["years"] = types.Int64Type
 	return objectAttrs
 }
 
@@ -1610,6 +1646,7 @@ func objectAttrsTypeRSMiscAttributeCustomization(recurse bool) map[string]attr.T
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["attribute_definition"] = types.ObjectType{AttrTypes: objectAttrsTypeRSIdentityAccountAttributeDefinition(recurse)}
 	objectAttrs["name"] = types.StringType
+	objectAttrs["omit"] = types.BoolType
 	objectAttrs["script"] = types.StringType
 	return objectAttrs
 }
@@ -1618,6 +1655,7 @@ func objectAttrsTypeRSROMiscAttributeCustomizationRO(recurse bool) map[string]at
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["attribute_definition"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROIdentityAccountAttributeDefinitionRO(recurse)}
 	objectAttrs["name"] = types.StringType
+	objectAttrs["omit"] = types.BoolType
 	objectAttrs["script"] = types.StringType
 	return objectAttrs
 }
@@ -1648,6 +1686,12 @@ func objectAttrsTypeRSNestedProvisioningGroupOnSystem(recurse bool) map[string]a
 
 func objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnitRO(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
+	if recurse {
+		objectAttrs["additional"] = types.ListType{ElemType: types.StringType}
+	}
+	if recurse {
+		objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(false)}
+	}
 	objectAttrs["uuid"] = types.StringType
 	return objectAttrs
 }
@@ -1655,6 +1699,12 @@ func objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnitRO(recurs
 func objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnitLinkableWrapperRO(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["items"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnitRO(recurse)}}
+	return objectAttrs
+}
+
+func objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(recurse bool) map[string]attr.Type {
+	objectAttrs := make(map[string]attr.Type)
+	objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(recurse)}
 	return objectAttrs
 }
 
@@ -1827,11 +1877,13 @@ func objectAttrsTypeRSROProfileAccessProfileGroupRO(recurse bool) map[string]att
 	}
 	if recurse {
 		objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(false)}
+		objectAttrs["pending_revocations"] = types.ObjectType{AttrTypes: objectAttrsTypeRSRONonLinkableWrapperRO(false)}
 	}
 	objectAttrs["links"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSRORestLinkRO(recurse)}}
 	objectAttrs["permissions"] = types.ListType{ElemType: types.ObjectType{AttrTypes: objectAttrsTypeRSROAuthPermissionRO(recurse)}}
 	objectAttrs["access_profile"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROProfileAccessProfilePrimerRO(false)}
 	objectAttrs["group"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROGroupGroupPrimerRO(false)}
+	objectAttrs["revocation"] = types.StringType
 	return objectAttrs
 }
 
@@ -1844,6 +1896,7 @@ func objectAttrsTypeRSROProfileAccessProfileGroupLinkableWrapperRO(recurse bool)
 func objectAttrsTypeRSROProfileAccessProfileGroup_additionalObjectsRO(recurse bool) map[string]attr.Type {
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["audit"] = types.ObjectType{AttrTypes: objectAttrsTypeRSROAuditInfoRO(recurse)}
+	objectAttrs["pending_revocations"] = types.ObjectType{AttrTypes: objectAttrsTypeRSRONonLinkableWrapperRO(recurse)}
 	return objectAttrs
 }
 
@@ -2161,6 +2214,7 @@ func objectAttrsTypeRSROProvisioningProvisionedAzureTenantRO(recurse bool) map[s
 	objectAttrs["client_secret"] = types.StringType
 	objectAttrs["idp_domain"] = types.StringType
 	objectAttrs["tenant"] = types.StringType
+	objectAttrs["upload_teams_direct_routing_numbers"] = types.BoolType
 	return objectAttrs
 }
 
@@ -2227,6 +2281,7 @@ func objectAttrsTypeRSROProvisioningProvisionedSCIMRO(recurse bool) map[string]a
 	objectAttrs["connector_authentication"] = types.StringType
 	objectAttrs["connector_configuration"] = types.StringType
 	objectAttrs["connector_target_url"] = types.StringType
+	objectAttrs["create_inactive_users_supported"] = types.BoolType
 	objectAttrs["cursor_based_pagination"] = types.BoolType
 	objectAttrs["custom_header_name"] = types.StringType
 	objectAttrs["custom_header_value"] = types.StringType
@@ -2532,7 +2587,6 @@ func objectAttrsTypeRSROVaultPasswordMetadataRO(recurse bool) map[string]attr.Ty
 	objectAttrs := make(map[string]attr.Type)
 	objectAttrs["dictionary"] = types.BoolType
 	objectAttrs["duplicate"] = types.BoolType
-	objectAttrs["hash"] = types.StringType
 	objectAttrs["length"] = types.Int64Type
 	objectAttrs["lower_count"] = types.Int64Type
 	objectAttrs["number_count"] = types.Int64Type

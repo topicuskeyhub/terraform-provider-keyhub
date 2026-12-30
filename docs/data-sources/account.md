@@ -140,6 +140,7 @@ Read-Only:
 
 Read-Only:
 
+- `access_profile` (Attributes) (see [below for nested schema](#nestedatt--groups--access_profile))
 - `admin` (Boolean)
 - `end_date` (String)
 - `folder` (Attributes) (see [below for nested schema](#nestedatt--groups--folder))
@@ -149,9 +150,44 @@ Read-Only:
 - `organizational_unit` (Attributes) (see [below for nested schema](#nestedatt--groups--organizational_unit))
 - `permissions` (Attributes List) (see [below for nested schema](#nestedatt--groups--permissions))
 - `provisioning_end_time` (String)
+- `revocation_pending_reason` (String)
+- `revocation_pending_since` (String)
 - `rights` (String)
 - `uuid` (String)
 - `visible_for_provisioning` (Boolean)
+
+<a id="nestedatt--groups--access_profile"></a>
+### Nested Schema for `groups.access_profile`
+
+Read-Only:
+
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--groups--access_profile--links))
+- `name` (String)
+- `permissions` (Attributes List) (see [below for nested schema](#nestedatt--groups--access_profile--permissions))
+- `uuid` (String)
+
+<a id="nestedatt--groups--access_profile--links"></a>
+### Nested Schema for `groups.access_profile.links`
+
+Read-Only:
+
+- `href` (String)
+- `id` (Number)
+- `rel` (String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--groups--access_profile--permissions"></a>
+### Nested Schema for `groups.access_profile.permissions`
+
+Read-Only:
+
+- `full` (String)
+- `instances` (List of String)
+- `operations` (Set of String)
+- `type_escaped` (String)
+
+
 
 <a id="nestedatt--groups--folder"></a>
 ### Nested Schema for `groups.folder`
@@ -284,6 +320,7 @@ Read-Only:
 
 Read-Only:
 
+- `history_available` (Boolean)
 - `items` (Attributes List) (see [below for nested schema](#nestedatt--identity_sources--items))
 
 <a id="nestedatt--identity_sources--items"></a>
@@ -304,9 +341,69 @@ Read-Only:
 
 Read-Only:
 
+- `attributes` (Attributes List) (see [below for nested schema](#nestedatt--identity_sources--items--employments--attributes))
 - `code` (String)
 - `end_date` (String)
 - `start_date` (String)
+
+<a id="nestedatt--identity_sources--items--employments--attributes"></a>
+### Nested Schema for `identity_sources.items.employments.attributes`
+
+Read-Only:
+
+- `context` (String)
+- `definition` (Attributes) (see [below for nested schema](#nestedatt--identity_sources--items--employments--attributes--definition))
+- `status` (String)
+- `value` (String)
+
+<a id="nestedatt--identity_sources--items--employments--attributes--definition"></a>
+### Nested Schema for `identity_sources.items.employments.attributes.definition`
+
+Read-Only:
+
+- `format` (String)
+- `links` (Attributes List) (see [below for nested schema](#nestedatt--identity_sources--items--employments--attributes--definition--links))
+- `list` (Boolean)
+- `name` (String)
+- `permissions` (Attributes List) (see [below for nested schema](#nestedatt--identity_sources--items--employments--attributes--definition--permissions))
+- `properties` (Attributes List) (see [below for nested schema](#nestedatt--identity_sources--items--employments--attributes--definition--properties))
+- `property_handling` (String)
+- `uuid` (String)
+
+<a id="nestedatt--identity_sources--items--employments--attributes--definition--links"></a>
+### Nested Schema for `identity_sources.items.employments.attributes.definition.links`
+
+Read-Only:
+
+- `href` (String)
+- `id` (Number)
+- `rel` (String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--identity_sources--items--employments--attributes--definition--permissions"></a>
+### Nested Schema for `identity_sources.items.employments.attributes.definition.permissions`
+
+Read-Only:
+
+- `full` (String)
+- `instances` (List of String)
+- `operations` (Set of String)
+- `type_escaped` (String)
+
+
+<a id="nestedatt--identity_sources--items--employments--attributes--definition--properties"></a>
+### Nested Schema for `identity_sources.items.employments.attributes.definition.properties`
+
+Read-Only:
+
+- `format` (String)
+- `list` (Boolean)
+- `name` (String)
+- `required` (Boolean)
+
+
+
 
 
 

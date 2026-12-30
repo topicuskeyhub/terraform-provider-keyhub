@@ -261,6 +261,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--ldap_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--ldap_directory--attributes--attribute_definition"></a>
@@ -474,6 +475,7 @@ Read-Only:
 
 Read-Only:
 
+- `acr_required` (Boolean)
 - `acr_values` (String)
 - `attributes` (Attributes List) (see [below for nested schema](#nestedatt--oidc_directory--attributes))
 - `client_id` (String)
@@ -493,6 +495,7 @@ Read-Only:
 
 - `attribute_definition` (Attributes) (see [below for nested schema](#nestedatt--oidc_directory--attributes--attribute_definition))
 - `name` (String)
+- `omit` (Boolean)
 - `script` (String)
 
 <a id="nestedatt--oidc_directory--attributes--attribute_definition"></a>

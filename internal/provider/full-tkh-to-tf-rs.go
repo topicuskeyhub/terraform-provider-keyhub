@@ -195,6 +195,35 @@ func tkhToTFObjectRSRONonLinkableRO(recurse bool, tkh keyhubmodel.NonLinkableabl
 	return objVal, diags
 }
 
+func tkhToTFObjectRSRONonLinkableWrapperRO(recurse bool, tkh keyhubmodel.NonLinkableWrapperable) (types.Object, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = nonLinkableWrapperAttrTypesRSRORecurse
+	} else {
+		attrs = nonLinkableWrapperAttrTypesRSRO
+	}
+	if tkh == nil {
+		return types.ObjectNull(attrs), diags
+	}
+
+	obj := make(map[string]attr.Value)
+	{
+		elemType := attrs["non_linkable_items"].(types.ListType).ElemType
+		val, d := sliceToTFList(elemType, tkh.GetNonLinkableItems(), func(tkh keyhubmodel.NonLinkableable, diags *diag.Diagnostics) attr.Value {
+			val, d := tkhToTFObjectRSRONonLinkableRO(recurse, tkh)
+			diags.Append(d...)
+			return val
+		})
+		diags.Append(d...)
+		obj["non_linkable_items"] = val
+	}
+
+	objVal, d := types.ObjectValue(attrs, obj)
+	diags.Append(d...)
+	return objVal, diags
+}
+
 func tkhToTFObjectRSRestLink(recurse bool, tkh keyhubmodel.RestLinkable) (types.Object, diag.Diagnostics) {
 	var diags diag.Diagnostics
 	var attrs map[string]attr.Type
@@ -1367,6 +1396,7 @@ func tkhToTFObjectRSClientOAuth2Client(recurse bool, tkh keyhubmodel.ClientOAuth
 	obj["id_token_claims"] = types.StringPointerValue(tkh.GetIdTokenClaims())
 	obj["initiate_login_uri"] = types.StringPointerValue(tkh.GetInitiateLoginURI())
 	obj["profile"] = stringerToTF(tkh.GetProfile())
+	obj["request_uris"] = types.StringPointerValue(tkh.GetRequestURIs())
 	obj["resource_uris"] = types.StringPointerValue(tkh.GetResourceURIs())
 	obj["share_secret_in_vault"] = types.BoolPointerValue(tkh.GetShareSecretInVault())
 	{
@@ -1422,6 +1452,7 @@ func tkhToTFObjectRSROClientOAuth2ClientRO(recurse bool, tkh keyhubmodel.ClientO
 	obj["id_token_claims"] = types.StringPointerValue(tkh.GetIdTokenClaims())
 	obj["initiate_login_uri"] = types.StringPointerValue(tkh.GetInitiateLoginURI())
 	obj["profile"] = stringerToTF(tkh.GetProfile())
+	obj["request_uris"] = types.StringPointerValue(tkh.GetRequestURIs())
 	obj["resource_uris"] = types.StringPointerValue(tkh.GetResourceURIs())
 	obj["share_secret_in_vault"] = types.BoolPointerValue(tkh.GetShareSecretInVault())
 	{
@@ -2252,6 +2283,7 @@ func tkhToTFObjectRSRODirectoryOIDCDirectoryRO(recurse bool, tkh keyhubmodel.Dir
 	}
 
 	obj := make(map[string]attr.Value)
+	obj["acr_required"] = types.BoolPointerValue(tkh.GetAcrRequired())
 	obj["acr_values"] = types.StringPointerValue(tkh.GetAcrValues())
 	{
 		elemType := attrs["attributes"].(types.ListType).ElemType
@@ -2538,6 +2570,11 @@ func tkhToTFObjectRSGroupGroupAccount(recurse bool, tkh keyhubmodel.GroupGroupAc
 	}
 	obj["uuid"] = withUuidToTF(tkh)
 	{
+		val, d := tkhToTFObjectRSROProfileAccessProfilePrimerRO(false, tkh.GetAccessProfile())
+		diags.Append(d...)
+		obj["access_profile"] = val
+	}
+	{
 		val, d := tkhToTFObjectRSRODirectoryAccountDirectoryPrimerRO(false, tkh.GetDirectory())
 		diags.Append(d...)
 		obj["directory"] = val
@@ -2548,6 +2585,8 @@ func tkhToTFObjectRSGroupGroupAccount(recurse bool, tkh keyhubmodel.GroupGroupAc
 	obj["nested"] = types.BoolPointerValue(tkh.GetNested())
 	obj["provisioning_end_time"] = timePointerToTF(tkh.GetProvisioningEndTime())
 	obj["provisioning_permission_end_time"] = timePointerToTF(tkh.GetProvisioningPermissionEndTime())
+	obj["revocation_pending_reason"] = stringerToTF(tkh.GetRevocationPendingReason())
+	obj["revocation_pending_since"] = timePointerToTF(tkh.GetRevocationPendingSince())
 	obj["rights"] = stringerToTF(tkh.GetRights())
 	obj["two_factor_status"] = stringerToTF(tkh.GetTwoFactorStatus())
 	obj["visible_for_provisioning"] = types.BoolPointerValue(tkh.GetVisibleForProvisioning())
@@ -2582,6 +2621,11 @@ func tkhToTFObjectRSROGroupGroupAccountRO(recurse bool, tkh keyhubmodel.GroupGro
 	}
 	obj["uuid"] = withUuidToTF(tkh)
 	{
+		val, d := tkhToTFObjectRSROProfileAccessProfilePrimerRO(false, tkh.GetAccessProfile())
+		diags.Append(d...)
+		obj["access_profile"] = val
+	}
+	{
 		val, d := tkhToTFObjectRSRODirectoryAccountDirectoryPrimerRO(false, tkh.GetDirectory())
 		diags.Append(d...)
 		obj["directory"] = val
@@ -2592,6 +2636,8 @@ func tkhToTFObjectRSROGroupGroupAccountRO(recurse bool, tkh keyhubmodel.GroupGro
 	obj["nested"] = types.BoolPointerValue(tkh.GetNested())
 	obj["provisioning_end_time"] = timePointerToTF(tkh.GetProvisioningEndTime())
 	obj["provisioning_permission_end_time"] = timePointerToTF(tkh.GetProvisioningPermissionEndTime())
+	obj["revocation_pending_reason"] = stringerToTF(tkh.GetRevocationPendingReason())
+	obj["revocation_pending_since"] = timePointerToTF(tkh.GetRevocationPendingSince())
 	obj["rights"] = stringerToTF(tkh.GetRights())
 	obj["two_factor_status"] = stringerToTF(tkh.GetTwoFactorStatus())
 	obj["visible_for_provisioning"] = types.BoolPointerValue(tkh.GetVisibleForProvisioning())
@@ -4484,8 +4530,15 @@ func tkhToTFObjectRSROIdentityAccountAttributeRuleRO(recurse bool, tkh keyhubmod
 		obj["attribute"] = val
 	}
 	obj["default_value"] = types.StringPointerValue(tkh.GetDefaultValue())
+	{
+		val, d := tkhToTFObjectRSROIdentityEmploymentAttributeDefinitionPrimerRO(false, tkh.GetEmploymentAttribute())
+		diags.Append(d...)
+		obj["employment_attribute"] = val
+	}
+	obj["employment_field"] = stringerToTF(tkh.GetEmploymentField())
 	obj["exclusive"] = types.BoolPointerValue(tkh.GetExclusive())
 	obj["priority_directory"] = types.Int64PointerValue(int32PToInt64P(tkh.GetPriorityDirectory()))
+	obj["priority_employment"] = types.Int64PointerValue(int32PToInt64P(tkh.GetPriorityEmployment()))
 	obj["priority_external_source"] = types.Int64PointerValue(int32PToInt64P(tkh.GetPriorityExternalSource()))
 	obj["priority_formula"] = types.Int64PointerValue(int32PToInt64P(tkh.GetPriorityFormula()))
 	obj["priority_scim"] = types.Int64PointerValue(int32PToInt64P(tkh.GetPrioritySCIM()))
@@ -4544,6 +4597,47 @@ func tkhToTFObjectRSROIdentityAccountAttributeRule_additionalObjectsRO(recurse b
 		diags.Append(d...)
 		obj["audit"] = val
 	}
+
+	objVal, d := types.ObjectValue(attrs, obj)
+	diags.Append(d...)
+	return objVal, diags
+}
+
+func tkhToTFObjectRSROIdentityEmploymentAttributeDefinitionPrimerRO(recurse bool, tkh keyhubmodel.IdentityEmploymentAttributeDefinitionPrimerable) (types.Object, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = identityEmploymentAttributeDefinitionPrimerAttrTypesRSRORecurse
+	} else {
+		attrs = identityEmploymentAttributeDefinitionPrimerAttrTypesRSRO
+	}
+	if tkh == nil {
+		return types.ObjectNull(attrs), diags
+	}
+
+	obj := make(map[string]attr.Value)
+	{
+		elemType := attrs["links"].(types.ListType).ElemType
+		val, d := sliceToTFList(elemType, tkh.GetLinks(), func(tkh keyhubmodel.RestLinkable, diags *diag.Diagnostics) attr.Value {
+			val, d := tkhToTFObjectRSRORestLinkRO(recurse, tkh)
+			diags.Append(d...)
+			return val
+		})
+		diags.Append(d...)
+		obj["links"] = val
+	}
+	{
+		elemType := attrs["permissions"].(types.ListType).ElemType
+		val, d := sliceToTFList(elemType, tkh.GetPermissions(), func(tkh keyhubmodel.AuthPermissionable, diags *diag.Diagnostics) attr.Value {
+			val, d := tkhToTFObjectRSROAuthPermissionRO(recurse, tkh)
+			diags.Append(d...)
+			return val
+		})
+		diags.Append(d...)
+		obj["permissions"] = val
+	}
+	obj["name"] = types.StringPointerValue(tkh.GetName())
+	obj["uuid"] = types.StringPointerValue(tkh.GetUuid())
 
 	objVal, d := types.ObjectValue(attrs, obj)
 	diags.Append(d...)
@@ -4622,6 +4716,11 @@ func tkhToTFObjectRSROItsmItsmSystemRO(recurse bool, tkh keyhubmodel.ItsmItsmSys
 		val, d := tkhToTFObjectRSROCertificateCertificatePrimerRO(false, tkh.GetTrustedCertificate())
 		diags.Append(d...)
 		obj["trusted_certificate"] = val
+	}
+	{
+		val, d := tkhToTFObjectRSROItsmItsmSystem_workflowMaxAgeRO(false, tkh.GetWorkflowMaxAge())
+		diags.Append(d...)
+		obj["workflow_max_age"] = val
 	}
 
 	objVal, d := types.ObjectValue(attrs, obj)
@@ -4725,6 +4824,28 @@ func tkhToTFObjectRSROItsmItsmSystem_additionalObjectsRO(recurse bool, tkh keyhu
 		diags.Append(d...)
 		obj["audit"] = val
 	}
+
+	objVal, d := types.ObjectValue(attrs, obj)
+	diags.Append(d...)
+	return objVal, diags
+}
+
+func tkhToTFObjectRSROItsmItsmSystem_workflowMaxAgeRO(recurse bool, tkh keyhubmodel.ItsmItsmSystem_workflowMaxAgeable) (types.Object, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = itsmItsmSystem_workflowMaxAgeAttrTypesRSRORecurse
+	} else {
+		attrs = itsmItsmSystem_workflowMaxAgeAttrTypesRSRO
+	}
+	if tkh == nil {
+		return types.ObjectNull(attrs), diags
+	}
+
+	obj := make(map[string]attr.Value)
+	obj["days"] = types.Int64PointerValue(int32PToInt64P(tkh.GetDays()))
+	obj["months"] = types.Int64PointerValue(int32PToInt64P(tkh.GetMonths()))
+	obj["years"] = types.Int64PointerValue(int32PToInt64P(tkh.GetYears()))
 
 	objVal, d := types.ObjectValue(attrs, obj)
 	diags.Append(d...)
@@ -5375,6 +5496,7 @@ func tkhToTFObjectRSMiscAttributeCustomization(recurse bool, tkh keyhubmodel.Mis
 		obj["attribute_definition"] = val
 	}
 	obj["name"] = types.StringPointerValue(tkh.GetName())
+	obj["omit"] = types.BoolPointerValue(tkh.GetOmit())
 	obj["script"] = types.StringPointerValue(tkh.GetScript())
 
 	objVal, d := types.ObjectValue(attrs, obj)
@@ -5401,6 +5523,7 @@ func tkhToTFObjectRSROMiscAttributeCustomizationRO(recurse bool, tkh keyhubmodel
 		obj["attribute_definition"] = val
 	}
 	obj["name"] = types.StringPointerValue(tkh.GetName())
+	obj["omit"] = types.BoolPointerValue(tkh.GetOmit())
 	obj["script"] = types.StringPointerValue(tkh.GetScript())
 
 	objVal, d := types.ObjectValue(attrs, obj)
@@ -5478,6 +5601,16 @@ func tkhToTFObjectRSROOrganizationClientApplicationOrganizationalUnitRO(recurse 
 	}
 
 	obj := make(map[string]attr.Value)
+	if recurse {
+		obj["additional"] = types.ListNull(types.StringType)
+	}
+	if recurse {
+		{
+			val, d := tkhToTFObjectRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(false, tkh.GetAdditionalObjects())
+			diags.Append(d...)
+			maps.Copy(obj, val.Attributes())
+		}
+	}
 	obj["uuid"] = withUuidToTF(tkh)
 
 	objVal, d := types.ObjectValue(attrs, obj)
@@ -5507,6 +5640,30 @@ func tkhToTFObjectRSROOrganizationClientApplicationOrganizationalUnitLinkableWra
 		})
 		diags.Append(d...)
 		obj["items"] = val
+	}
+
+	objVal, d := types.ObjectValue(attrs, obj)
+	diags.Append(d...)
+	return objVal, diags
+}
+
+func tkhToTFObjectRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(recurse bool, tkh keyhubmodel.OrganizationClientApplicationOrganizationalUnit_additionalObjectsable) (types.Object, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = organizationClientApplicationOrganizationalUnit_additionalObjectsAttrTypesRSRORecurse
+	} else {
+		attrs = organizationClientApplicationOrganizationalUnit_additionalObjectsAttrTypesRSRO
+	}
+	if tkh == nil {
+		return types.ObjectNull(attrs), diags
+	}
+
+	obj := make(map[string]attr.Value)
+	{
+		val, d := tkhToTFObjectRSROAuditInfoRO(recurse, tkh.GetAudit())
+		diags.Append(d...)
+		obj["audit"] = val
 	}
 
 	objVal, d := types.ObjectValue(attrs, obj)
@@ -6185,6 +6342,7 @@ func tkhToTFObjectRSROProfileAccessProfileGroupRO(recurse bool, tkh keyhubmodel.
 		diags.Append(d...)
 		obj["group"] = val
 	}
+	obj["revocation"] = stringerToTF(tkh.GetRevocation())
 
 	objVal, d := types.ObjectValue(attrs, obj)
 	diags.Append(d...)
@@ -6237,6 +6395,11 @@ func tkhToTFObjectRSROProfileAccessProfileGroup_additionalObjectsRO(recurse bool
 		val, d := tkhToTFObjectRSROAuditInfoRO(recurse, tkh.GetAudit())
 		diags.Append(d...)
 		obj["audit"] = val
+	}
+	{
+		val, d := tkhToTFObjectRSRONonLinkableWrapperRO(recurse, tkh.GetPendingRevocations())
+		diags.Append(d...)
+		obj["pending_revocations"] = val
 	}
 
 	objVal, d := types.ObjectValue(attrs, obj)
@@ -7409,6 +7572,7 @@ func tkhToTFObjectRSROProvisioningProvisionedAzureTenantRO(recurse bool, tkh key
 	obj["client_secret"] = types.StringPointerValue(tkh.GetClientSecret())
 	obj["idp_domain"] = types.StringPointerValue(tkh.GetIdpDomain())
 	obj["tenant"] = types.StringPointerValue(tkh.GetTenant())
+	obj["upload_teams_direct_routing_numbers"] = types.BoolPointerValue(tkh.GetUploadTeamsDirectRoutingNumbers())
 
 	objVal, d := types.ObjectValue(attrs, obj)
 	diags.Append(d...)
@@ -7611,6 +7775,7 @@ func tkhToTFObjectRSROProvisioningProvisionedSCIMRO(recurse bool, tkh keyhubmode
 	obj["connector_authentication"] = types.StringPointerValue(tkh.GetConnectorAuthentication())
 	obj["connector_configuration"] = types.StringPointerValue(tkh.GetConnectorConfiguration())
 	obj["connector_target_url"] = types.StringPointerValue(tkh.GetConnectorTargetUrl())
+	obj["create_inactive_users_supported"] = types.BoolPointerValue(tkh.GetCreateInactiveUsersSupported())
 	obj["cursor_based_pagination"] = types.BoolPointerValue(tkh.GetCursorBasedPagination())
 	obj["custom_header_name"] = types.StringPointerValue(tkh.GetCustomHeaderName())
 	obj["custom_header_value"] = types.StringPointerValue(tkh.GetCustomHeaderValue())
@@ -8591,7 +8756,6 @@ func tkhToTFObjectRSROVaultPasswordMetadataRO(recurse bool, tkh keyhubmodel.Vaul
 	obj := make(map[string]attr.Value)
 	obj["dictionary"] = types.BoolPointerValue(tkh.GetDictionary())
 	obj["duplicate"] = types.BoolPointerValue(tkh.GetDuplicate())
-	obj["hash"] = types.StringPointerValue(tkh.GetHash())
 	obj["length"] = types.Int64PointerValue(int32PToInt64P(tkh.GetLength()))
 	obj["lower_count"] = types.Int64PointerValue(int32PToInt64P(tkh.GetLowerCount()))
 	obj["number_count"] = types.Int64PointerValue(int32PToInt64P(tkh.GetNumberCount()))

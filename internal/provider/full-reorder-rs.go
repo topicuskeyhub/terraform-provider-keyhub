@@ -118,6 +118,22 @@ func reorderNonLinkableRO(state basetypes.ObjectValue, priorState basetypes.Obje
 	return types.ObjectValueMust(attrs, obj)
 }
 
+func reorderNonLinkableWrapperRO(state basetypes.ObjectValue, priorState basetypes.ObjectValue, recurse bool) basetypes.ObjectValue {
+	if state.IsNull() || state.IsUnknown() || priorState.IsNull() || priorState.IsUnknown() {
+		return state
+	}
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = nonLinkableWrapperAttrTypesRSRORecurse
+	} else {
+		attrs = nonLinkableWrapperAttrTypesRSRO
+	}
+	obj := filterAttributes(state.Attributes(), attrs)
+	// Reordering not supported for non_linkable_items with type List
+
+	return types.ObjectValueMust(attrs, obj)
+}
+
 func reorderRestLink(state basetypes.ObjectValue, priorState basetypes.ObjectValue, recurse bool) basetypes.ObjectValue {
 	if state.IsNull() || state.IsUnknown() || priorState.IsNull() || priorState.IsUnknown() {
 		return state
@@ -1891,6 +1907,7 @@ func reorderIdentityAccountAttributeRuleRO(state basetypes.ObjectValue, priorSta
 		maps.Copy(obj, reorderIdentityAccountAttributeRule_additionalObjectsRO(state, priorState, false).Attributes())
 	}
 	obj["attribute"] = reorderIdentityAccountAttributeDefinitionRO(state.Attributes()["attribute"].(types.Object), priorState.Attributes()["attribute"].(types.Object), false)
+	obj["employment_attribute"] = reorderIdentityEmploymentAttributeDefinitionPrimerRO(state.Attributes()["employment_attribute"].(types.Object), priorState.Attributes()["employment_attribute"].(types.Object), false)
 
 	return types.ObjectValueMust(attrs, obj)
 }
@@ -1926,6 +1943,21 @@ func reorderIdentityAccountAttributeRule_additionalObjectsRO(state basetypes.Obj
 	return types.ObjectValueMust(attrs, obj)
 }
 
+func reorderIdentityEmploymentAttributeDefinitionPrimerRO(state basetypes.ObjectValue, priorState basetypes.ObjectValue, recurse bool) basetypes.ObjectValue {
+	if state.IsNull() || state.IsUnknown() || priorState.IsNull() || priorState.IsUnknown() {
+		return state
+	}
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = identityEmploymentAttributeDefinitionPrimerAttrTypesRSRORecurse
+	} else {
+		attrs = identityEmploymentAttributeDefinitionPrimerAttrTypesRSRO
+	}
+	obj := filterAttributes(state.Attributes(), attrs)
+
+	return types.ObjectValueMust(attrs, obj)
+}
+
 func reorderItsmItsmSystemRO(state basetypes.ObjectValue, priorState basetypes.ObjectValue, recurse bool) basetypes.ObjectValue {
 	if state.IsNull() || state.IsUnknown() || priorState.IsNull() || priorState.IsUnknown() {
 		return state
@@ -1946,6 +1978,7 @@ func reorderItsmItsmSystemRO(state basetypes.ObjectValue, priorState basetypes.O
 	obj["owner"] = reorderGroupGroupPrimerRO(state.Attributes()["owner"].(types.Object), priorState.Attributes()["owner"].(types.Object), false)
 	obj["technical_administrator"] = reorderGroupGroupPrimerRO(state.Attributes()["technical_administrator"].(types.Object), priorState.Attributes()["technical_administrator"].(types.Object), false)
 	obj["trusted_certificate"] = reorderCertificateCertificatePrimerRO(state.Attributes()["trusted_certificate"].(types.Object), priorState.Attributes()["trusted_certificate"].(types.Object), false)
+	obj["workflow_max_age"] = reorderItsmItsmSystem_workflowMaxAgeRO(state.Attributes()["workflow_max_age"].(types.Object), priorState.Attributes()["workflow_max_age"].(types.Object), false)
 
 	return types.ObjectValueMust(attrs, obj)
 }
@@ -1991,6 +2024,21 @@ func reorderItsmItsmSystem_additionalObjectsRO(state basetypes.ObjectValue, prio
 		attrs = itsmItsmSystem_additionalObjectsAttrTypesRSRORecurse
 	} else {
 		attrs = itsmItsmSystem_additionalObjectsAttrTypesRSRO
+	}
+	obj := filterAttributes(state.Attributes(), attrs)
+
+	return types.ObjectValueMust(attrs, obj)
+}
+
+func reorderItsmItsmSystem_workflowMaxAgeRO(state basetypes.ObjectValue, priorState basetypes.ObjectValue, recurse bool) basetypes.ObjectValue {
+	if state.IsNull() || state.IsUnknown() || priorState.IsNull() || priorState.IsUnknown() {
+		return state
+	}
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = itsmItsmSystem_workflowMaxAgeAttrTypesRSRORecurse
+	} else {
+		attrs = itsmItsmSystem_workflowMaxAgeAttrTypesRSRO
 	}
 	obj := filterAttributes(state.Attributes(), attrs)
 
@@ -2356,6 +2404,11 @@ func reorderOrganizationClientApplicationOrganizationalUnitRO(state basetypes.Ob
 		attrs = organizationClientApplicationOrganizationalUnitAttrTypesRSRO
 	}
 	obj := filterAttributes(state.Attributes(), attrs)
+	if recurse {
+	}
+	if recurse {
+		maps.Copy(obj, reorderOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(state, priorState, false).Attributes())
+	}
 
 	return types.ObjectValueMust(attrs, obj)
 }
@@ -2372,6 +2425,21 @@ func reorderOrganizationClientApplicationOrganizationalUnitLinkableWrapperRO(sta
 	}
 	obj := filterAttributes(state.Attributes(), attrs)
 	// Reordering not supported for items with type List
+
+	return types.ObjectValueMust(attrs, obj)
+}
+
+func reorderOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(state basetypes.ObjectValue, priorState basetypes.ObjectValue, recurse bool) basetypes.ObjectValue {
+	if state.IsNull() || state.IsUnknown() || priorState.IsNull() || priorState.IsUnknown() {
+		return state
+	}
+	var attrs map[string]attr.Type
+	if recurse {
+		attrs = organizationClientApplicationOrganizationalUnit_additionalObjectsAttrTypesRSRORecurse
+	} else {
+		attrs = organizationClientApplicationOrganizationalUnit_additionalObjectsAttrTypesRSRO
+	}
+	obj := filterAttributes(state.Attributes(), attrs)
 
 	return types.ObjectValueMust(attrs, obj)
 }

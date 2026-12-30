@@ -126,7 +126,6 @@ Read-Only:
 
 - `dictionary` (Boolean)
 - `duplicate` (Boolean)
-- `hash` (String)
 - `length` (Number)
 - `lower_count` (Number)
 - `number_count` (Number)

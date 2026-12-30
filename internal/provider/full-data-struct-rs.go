@@ -63,6 +63,13 @@ var nonLinkableAttrTypesRSRORecurse = objectAttrsTypeRSRONonLinkableRO(true)
 type nonLinkableDataRSRO struct {
 }
 
+var nonLinkableWrapperAttrTypesRSRO = objectAttrsTypeRSRONonLinkableWrapperRO(false)
+var nonLinkableWrapperAttrTypesRSRORecurse = objectAttrsTypeRSRONonLinkableWrapperRO(true)
+
+type nonLinkableWrapperDataRSRO struct {
+	NonLinkableItems types.List `tfsdk:"non_linkable_items"`
+}
+
 var restLinkAttrTypesRS = objectAttrsTypeRSRestLink(false)
 var restLinkAttrTypesRSRecurse = objectAttrsTypeRSRestLink(true)
 
@@ -441,6 +448,7 @@ type clientOAuth2ClientDataRS struct {
 	IDTokenClaims        types.String `tfsdk:"id_token_claims"`
 	InitiateLoginURI     types.String `tfsdk:"initiate_login_uri"`
 	Profile              types.String `tfsdk:"profile"`
+	RequestURIs          types.String `tfsdk:"request_uris"`
 	ResourceURIs         types.String `tfsdk:"resource_uris"`
 	ShareSecretInVault   types.Bool   `tfsdk:"share_secret_in_vault"`
 	SharedSecret         types.Object `tfsdk:"shared_secret"`
@@ -461,6 +469,7 @@ type clientOAuth2ClientDataRSRO struct {
 	IDTokenClaims        types.String `tfsdk:"id_token_claims"`
 	InitiateLoginURI     types.String `tfsdk:"initiate_login_uri"`
 	Profile              types.String `tfsdk:"profile"`
+	RequestURIs          types.String `tfsdk:"request_uris"`
 	ResourceURIs         types.String `tfsdk:"resource_uris"`
 	ShareSecretInVault   types.Bool   `tfsdk:"share_secret_in_vault"`
 	SharedSecret         types.Object `tfsdk:"shared_secret"`
@@ -694,6 +703,7 @@ var directoryOIDCDirectoryAttrTypesRSRO = objectAttrsTypeRSRODirectoryOIDCDirect
 var directoryOIDCDirectoryAttrTypesRSRORecurse = objectAttrsTypeRSRODirectoryOIDCDirectoryRO(true)
 
 type directoryOIDCDirectoryDataRSRO struct {
+	AcrRequired         types.Bool   `tfsdk:"acr_required"`
 	AcrValues           types.String `tfsdk:"acr_values"`
 	Attributes          types.List   `tfsdk:"attributes"`
 	ClientID            types.String `tfsdk:"client_id"`
@@ -860,6 +870,7 @@ var groupGroupAccountAttrTypesRSRecurse = objectAttrsTypeRSGroupGroupAccount(tru
 type groupGroupAccountDataRS struct {
 	UUID                          types.String `tfsdk:"uuid"`
 	Additional                    types.List   `tfsdk:"additional"`
+	AccessProfile                 types.Object `tfsdk:"access_profile"`
 	Audit                         types.Object `tfsdk:"audit" tkhao:"audit"`
 	Directory                     types.Object `tfsdk:"directory"`
 	DisconnectedNested            types.Bool   `tfsdk:"disconnected_nested"`
@@ -868,6 +879,8 @@ type groupGroupAccountDataRS struct {
 	Nested                        types.Bool   `tfsdk:"nested"`
 	ProvisioningEndTime           types.String `tfsdk:"provisioning_end_time"`
 	ProvisioningPermissionEndTime types.String `tfsdk:"provisioning_permission_end_time"`
+	RevocationPendingReason       types.String `tfsdk:"revocation_pending_reason"`
+	RevocationPendingSince        types.String `tfsdk:"revocation_pending_since"`
 	Rights                        types.String `tfsdk:"rights"`
 	TwoFactorStatus               types.String `tfsdk:"two_factor_status"`
 	VisibleForProvisioning        types.Bool   `tfsdk:"visible_for_provisioning"`
@@ -879,6 +892,7 @@ var groupGroupAccountAttrTypesRSRORecurse = objectAttrsTypeRSROGroupGroupAccount
 type groupGroupAccountDataRSRO struct {
 	UUID                          types.String `tfsdk:"uuid"`
 	Additional                    types.List   `tfsdk:"additional"`
+	AccessProfile                 types.Object `tfsdk:"access_profile"`
 	Audit                         types.Object `tfsdk:"audit" tkhao:"audit"`
 	Directory                     types.Object `tfsdk:"directory"`
 	DisconnectedNested            types.Bool   `tfsdk:"disconnected_nested"`
@@ -887,6 +901,8 @@ type groupGroupAccountDataRSRO struct {
 	Nested                        types.Bool   `tfsdk:"nested"`
 	ProvisioningEndTime           types.String `tfsdk:"provisioning_end_time"`
 	ProvisioningPermissionEndTime types.String `tfsdk:"provisioning_permission_end_time"`
+	RevocationPendingReason       types.String `tfsdk:"revocation_pending_reason"`
+	RevocationPendingSince        types.String `tfsdk:"revocation_pending_since"`
 	Rights                        types.String `tfsdk:"rights"`
 	TwoFactorStatus               types.String `tfsdk:"two_factor_status"`
 	VisibleForProvisioning        types.Bool   `tfsdk:"visible_for_provisioning"`
@@ -1388,8 +1404,11 @@ type identityAccountAttributeRuleDataRSRO struct {
 	AllowSelfService       types.Bool   `tfsdk:"allow_self_service"`
 	Attribute              types.Object `tfsdk:"attribute"`
 	DefaultValue           types.String `tfsdk:"default_value"`
+	EmploymentAttribute    types.Object `tfsdk:"employment_attribute"`
+	EmploymentField        types.String `tfsdk:"employment_field"`
 	Exclusive              types.Bool   `tfsdk:"exclusive"`
 	PriorityDirectory      types.Int64  `tfsdk:"priority_directory"`
+	PriorityEmployment     types.Int64  `tfsdk:"priority_employment"`
 	PriorityExternalSource types.Int64  `tfsdk:"priority_external_source"`
 	PriorityFormula        types.Int64  `tfsdk:"priority_formula"`
 	PrioritySCIM           types.Int64  `tfsdk:"priority_scim"`
@@ -1409,6 +1428,16 @@ var identityAccountAttributeRule_additionalObjectsAttrTypesRSRORecurse = objectA
 
 type identityAccountAttributeRule_additionalObjectsDataRSRO struct {
 	Audit types.Object `tfsdk:"audit"`
+}
+
+var identityEmploymentAttributeDefinitionPrimerAttrTypesRSRO = objectAttrsTypeRSROIdentityEmploymentAttributeDefinitionPrimerRO(false)
+var identityEmploymentAttributeDefinitionPrimerAttrTypesRSRORecurse = objectAttrsTypeRSROIdentityEmploymentAttributeDefinitionPrimerRO(true)
+
+type identityEmploymentAttributeDefinitionPrimerDataRSRO struct {
+	Links       types.List   `tfsdk:"links"`
+	Permissions types.List   `tfsdk:"permissions"`
+	Name        types.String `tfsdk:"name"`
+	UUID        types.String `tfsdk:"uuid"`
 }
 
 var itsmItsmSystemAttrTypesRSRO = objectAttrsTypeRSROItsmItsmSystemRO(false)
@@ -1433,6 +1462,7 @@ type itsmItsmSystemDataRSRO struct {
 	TechnicalAdministrator  types.Object `tfsdk:"technical_administrator"`
 	TLS                     types.String `tfsdk:"tls"`
 	TrustedCertificate      types.Object `tfsdk:"trusted_certificate"`
+	WorkflowMaxAge          types.Object `tfsdk:"workflow_max_age"`
 }
 
 var itsmItsmSystemLinkableWrapperAttrTypesRSRO = objectAttrsTypeRSROItsmItsmSystemLinkableWrapperRO(false)
@@ -1461,6 +1491,15 @@ var itsmItsmSystem_additionalObjectsAttrTypesRSRORecurse = objectAttrsTypeRSROIt
 
 type itsmItsmSystem_additionalObjectsDataRSRO struct {
 	Audit types.Object `tfsdk:"audit"`
+}
+
+var itsmItsmSystem_workflowMaxAgeAttrTypesRSRO = objectAttrsTypeRSROItsmItsmSystem_workflowMaxAgeRO(false)
+var itsmItsmSystem_workflowMaxAgeAttrTypesRSRORecurse = objectAttrsTypeRSROItsmItsmSystem_workflowMaxAgeRO(true)
+
+type itsmItsmSystem_workflowMaxAgeDataRSRO struct {
+	Days   types.Int64 `tfsdk:"days"`
+	Months types.Int64 `tfsdk:"months"`
+	Years  types.Int64 `tfsdk:"years"`
 }
 
 var itsmItsmWorkflowTypeAttrTypesRSRO = objectAttrsTypeRSROItsmItsmWorkflowTypeRO(false)
@@ -1637,6 +1676,7 @@ var miscAttributeCustomizationAttrTypesRSRecurse = objectAttrsTypeRSMiscAttribut
 type miscAttributeCustomizationDataRS struct {
 	AttributeDefinition types.Object `tfsdk:"attribute_definition"`
 	Name                types.String `tfsdk:"name"`
+	Omit                types.Bool   `tfsdk:"omit"`
 	Script              types.String `tfsdk:"script"`
 }
 
@@ -1646,6 +1686,7 @@ var miscAttributeCustomizationAttrTypesRSRORecurse = objectAttrsTypeRSROMiscAttr
 type miscAttributeCustomizationDataRSRO struct {
 	AttributeDefinition types.Object `tfsdk:"attribute_definition"`
 	Name                types.String `tfsdk:"name"`
+	Omit                types.Bool   `tfsdk:"omit"`
 	Script              types.String `tfsdk:"script"`
 }
 
@@ -1674,7 +1715,9 @@ var organizationClientApplicationOrganizationalUnitAttrTypesRSRO = objectAttrsTy
 var organizationClientApplicationOrganizationalUnitAttrTypesRSRORecurse = objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnitRO(true)
 
 type organizationClientApplicationOrganizationalUnitDataRSRO struct {
-	UUID types.String `tfsdk:"uuid"`
+	UUID       types.String `tfsdk:"uuid"`
+	Additional types.List   `tfsdk:"additional"`
+	Audit      types.Object `tfsdk:"audit" tkhao:"audit"`
 }
 
 var organizationClientApplicationOrganizationalUnitLinkableWrapperAttrTypesRSRO = objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnitLinkableWrapperRO(false)
@@ -1682,6 +1725,13 @@ var organizationClientApplicationOrganizationalUnitLinkableWrapperAttrTypesRSROR
 
 type organizationClientApplicationOrganizationalUnitLinkableWrapperDataRSRO struct {
 	Items types.List `tfsdk:"items"`
+}
+
+var organizationClientApplicationOrganizationalUnit_additionalObjectsAttrTypesRSRO = objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(false)
+var organizationClientApplicationOrganizationalUnit_additionalObjectsAttrTypesRSRORecurse = objectAttrsTypeRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(true)
+
+type organizationClientApplicationOrganizationalUnit_additionalObjectsDataRSRO struct {
+	Audit types.Object `tfsdk:"audit"`
 }
 
 var organizationOrganizationalUnitAttrTypesRSRO = objectAttrsTypeRSROOrganizationOrganizationalUnitRO(false)
@@ -1849,12 +1899,14 @@ var profileAccessProfileGroupAttrTypesRSRO = objectAttrsTypeRSROProfileAccessPro
 var profileAccessProfileGroupAttrTypesRSRORecurse = objectAttrsTypeRSROProfileAccessProfileGroupRO(true)
 
 type profileAccessProfileGroupDataRSRO struct {
-	Links         types.List   `tfsdk:"links"`
-	Permissions   types.List   `tfsdk:"permissions"`
-	Additional    types.List   `tfsdk:"additional"`
-	AccessProfile types.Object `tfsdk:"access_profile"`
-	Audit         types.Object `tfsdk:"audit" tkhao:"audit"`
-	Group         types.Object `tfsdk:"group"`
+	Links              types.List   `tfsdk:"links"`
+	Permissions        types.List   `tfsdk:"permissions"`
+	Additional         types.List   `tfsdk:"additional"`
+	AccessProfile      types.Object `tfsdk:"access_profile"`
+	Audit              types.Object `tfsdk:"audit" tkhao:"audit"`
+	PendingRevocations types.Object `tfsdk:"pending_revocations" tkhao:"pendingRevocations"`
+	Group              types.Object `tfsdk:"group"`
+	Revocation         types.String `tfsdk:"revocation"`
 }
 
 var profileAccessProfileGroupLinkableWrapperAttrTypesRSRO = objectAttrsTypeRSROProfileAccessProfileGroupLinkableWrapperRO(false)
@@ -1868,7 +1920,8 @@ var profileAccessProfileGroup_additionalObjectsAttrTypesRSRO = objectAttrsTypeRS
 var profileAccessProfileGroup_additionalObjectsAttrTypesRSRORecurse = objectAttrsTypeRSROProfileAccessProfileGroup_additionalObjectsRO(true)
 
 type profileAccessProfileGroup_additionalObjectsDataRSRO struct {
-	Audit types.Object `tfsdk:"audit"`
+	Audit              types.Object `tfsdk:"audit"`
+	PendingRevocations types.Object `tfsdk:"pending_revocations"`
 }
 
 var profileAccessProfileItsmWorkflowTypeAttrTypesRSRO = objectAttrsTypeRSROProfileAccessProfileItsmWorkflowTypeRO(false)
@@ -2189,11 +2242,12 @@ var provisioningProvisionedAzureTenantAttrTypesRSRO = objectAttrsTypeRSROProvisi
 var provisioningProvisionedAzureTenantAttrTypesRSRORecurse = objectAttrsTypeRSROProvisioningProvisionedAzureTenantRO(true)
 
 type provisioningProvisionedAzureTenantDataRSRO struct {
-	Attributes   types.List   `tfsdk:"attributes"`
-	ClientID     types.String `tfsdk:"client_id"`
-	ClientSecret types.String `tfsdk:"client_secret"`
-	IDpDomain    types.String `tfsdk:"idp_domain"`
-	Tenant       types.String `tfsdk:"tenant"`
+	Attributes                      types.List   `tfsdk:"attributes"`
+	ClientID                        types.String `tfsdk:"client_id"`
+	ClientSecret                    types.String `tfsdk:"client_secret"`
+	IDpDomain                       types.String `tfsdk:"idp_domain"`
+	Tenant                          types.String `tfsdk:"tenant"`
+	UploadTeamsDirectRoutingNumbers types.Bool   `tfsdk:"upload_teams_direct_routing_numbers"`
 }
 
 var provisioningProvisionedInternalLDAPAttrTypesRSRO = objectAttrsTypeRSROProvisioningProvisionedInternalLDAPRO(false)
@@ -2257,31 +2311,32 @@ var provisioningProvisionedSCIMAttrTypesRSRO = objectAttrsTypeRSROProvisioningPr
 var provisioningProvisionedSCIMAttrTypesRSRORecurse = objectAttrsTypeRSROProvisioningProvisionedSCIMRO(true)
 
 type provisioningProvisionedSCIMDataRSRO struct {
-	Attributes                  types.List   `tfsdk:"attributes"`
-	AuthenticationScheme        types.String `tfsdk:"authentication_scheme"`
-	BasicAuthPassword           types.String `tfsdk:"basic_auth_password"`
-	BasicAuthUsername           types.String `tfsdk:"basic_auth_username"`
-	BearerToken                 types.String `tfsdk:"bearer_token"`
-	ConnectorAuthentication     types.String `tfsdk:"connector_authentication"`
-	ConnectorConfiguration      types.String `tfsdk:"connector_configuration"`
-	ConnectorTargetURL          types.String `tfsdk:"connector_target_url"`
-	CursorBasedPagination       types.Bool   `tfsdk:"cursor_based_pagination"`
-	CustomHeaderName            types.String `tfsdk:"custom_header_name"`
-	CustomHeaderValue           types.String `tfsdk:"custom_header_value"`
-	ExternalIDSupported         types.Bool   `tfsdk:"external_id_supported"`
-	FilterActiveUsersSupported  types.Bool   `tfsdk:"filter_active_users_supported"`
-	FilterGroupMembersSupported types.Bool   `tfsdk:"filter_group_members_supported"`
-	GroupMembersInListResponse  types.Bool   `tfsdk:"group_members_in_list_response"`
-	GroupsSupported             types.Bool   `tfsdk:"groups_supported"`
-	LowerCaseFilterComparators  types.Bool   `tfsdk:"lower_case_filter_comparators"`
-	PageSize                    types.Int64  `tfsdk:"page_size"`
-	PasswordSupported           types.Bool   `tfsdk:"password_supported"`
-	TLS                         types.String `tfsdk:"tls"`
-	TrustedCertificate          types.Object `tfsdk:"trusted_certificate"`
-	UpdateStrategy              types.String `tfsdk:"update_strategy"`
-	URL                         types.String `tfsdk:"url"`
-	UseSCIMJsonMimetype         types.Bool   `tfsdk:"use_scim_json_mimetype"`
-	VendorEscaped               types.String `tfsdk:"vendor_escaped"`
+	Attributes                   types.List   `tfsdk:"attributes"`
+	AuthenticationScheme         types.String `tfsdk:"authentication_scheme"`
+	BasicAuthPassword            types.String `tfsdk:"basic_auth_password"`
+	BasicAuthUsername            types.String `tfsdk:"basic_auth_username"`
+	BearerToken                  types.String `tfsdk:"bearer_token"`
+	ConnectorAuthentication      types.String `tfsdk:"connector_authentication"`
+	ConnectorConfiguration       types.String `tfsdk:"connector_configuration"`
+	ConnectorTargetURL           types.String `tfsdk:"connector_target_url"`
+	CreateInactiveUsersSupported types.Bool   `tfsdk:"create_inactive_users_supported"`
+	CursorBasedPagination        types.Bool   `tfsdk:"cursor_based_pagination"`
+	CustomHeaderName             types.String `tfsdk:"custom_header_name"`
+	CustomHeaderValue            types.String `tfsdk:"custom_header_value"`
+	ExternalIDSupported          types.Bool   `tfsdk:"external_id_supported"`
+	FilterActiveUsersSupported   types.Bool   `tfsdk:"filter_active_users_supported"`
+	FilterGroupMembersSupported  types.Bool   `tfsdk:"filter_group_members_supported"`
+	GroupMembersInListResponse   types.Bool   `tfsdk:"group_members_in_list_response"`
+	GroupsSupported              types.Bool   `tfsdk:"groups_supported"`
+	LowerCaseFilterComparators   types.Bool   `tfsdk:"lower_case_filter_comparators"`
+	PageSize                     types.Int64  `tfsdk:"page_size"`
+	PasswordSupported            types.Bool   `tfsdk:"password_supported"`
+	TLS                          types.String `tfsdk:"tls"`
+	TrustedCertificate           types.Object `tfsdk:"trusted_certificate"`
+	UpdateStrategy               types.String `tfsdk:"update_strategy"`
+	URL                          types.String `tfsdk:"url"`
+	UseSCIMJsonMimetype          types.Bool   `tfsdk:"use_scim_json_mimetype"`
+	VendorEscaped                types.String `tfsdk:"vendor_escaped"`
 }
 
 var provisioningProvisionedSystemAttrTypesRSRO = objectAttrsTypeRSROProvisioningProvisionedSystemRO(false)
@@ -2574,15 +2629,14 @@ var vaultPasswordMetadataAttrTypesRSRO = objectAttrsTypeRSROVaultPasswordMetadat
 var vaultPasswordMetadataAttrTypesRSRORecurse = objectAttrsTypeRSROVaultPasswordMetadataRO(true)
 
 type vaultPasswordMetadataDataRSRO struct {
-	Dictionary   types.Bool   `tfsdk:"dictionary"`
-	Duplicate    types.Bool   `tfsdk:"duplicate"`
-	Hash         types.String `tfsdk:"hash"`
-	Length       types.Int64  `tfsdk:"length"`
-	LowerCount   types.Int64  `tfsdk:"lower_count"`
-	NumberCount  types.Int64  `tfsdk:"number_count"`
-	SpecialCount types.Int64  `tfsdk:"special_count"`
-	Strength     types.Int64  `tfsdk:"strength"`
-	UpperCount   types.Int64  `tfsdk:"upper_count"`
+	Dictionary   types.Bool  `tfsdk:"dictionary"`
+	Duplicate    types.Bool  `tfsdk:"duplicate"`
+	Length       types.Int64 `tfsdk:"length"`
+	LowerCount   types.Int64 `tfsdk:"lower_count"`
+	NumberCount  types.Int64 `tfsdk:"number_count"`
+	SpecialCount types.Int64 `tfsdk:"special_count"`
+	Strength     types.Int64 `tfsdk:"strength"`
+	UpperCount   types.Int64 `tfsdk:"upper_count"`
 }
 
 var vaultVaultAttrTypesRSRO = objectAttrsTypeRSROVaultVaultRO(false)

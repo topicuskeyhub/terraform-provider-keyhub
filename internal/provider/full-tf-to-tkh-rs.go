@@ -221,6 +221,39 @@ func tfObjectToTKHRSRONonLinkableRO(ctx context.Context, recurse bool, planValue
 	return tkh, diags
 }
 
+func tfObjectToTKHRSRONonLinkableWrapperRO(ctx context.Context, recurse bool, planValues types.Object, configValues types.Object) (keyhubmodel.NonLinkableWrapperable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var missingPlanValues = planValues.IsNull() || planValues.IsUnknown()
+	var missingConfigValues = configValues.IsNull() || configValues.IsUnknown()
+	if missingPlanValues && missingConfigValues {
+		return nil, diags
+	}
+	planAttrValues := make(map[string]attr.Value)
+	if !missingPlanValues {
+		planAttrValues = planValues.Attributes()
+	}
+	configAttrValues := make(map[string]attr.Value)
+	if !missingConfigValues {
+		configAttrValues = configValues.Attributes()
+	}
+
+	// avoids the "declared but not used" compiler errors since we don't know beforehand which one we need
+	_, _ = planAttrValues, configAttrValues
+	var tkh keyhubmodel.NonLinkableWrapperable
+	tkh = keyhubmodel.NewNonLinkableWrapper()
+	{
+		val, d := tfToSliceListBinary(toListValue(planAttrValues["non_linkable_items"]), toListValue(configAttrValues["non_linkable_items"]), func(planValue attr.Value, configValue attr.Value, diags *diag.Diagnostics) keyhubmodel.NonLinkableable {
+			tkh, d := tfObjectToTKHRSRONonLinkableRO(ctx, recurse, toObjectValue(planValue), toObjectValue(configValue))
+			diags.Append(d...)
+			return tkh
+		})
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetNonLinkableItems")
+		tkh.SetNonLinkableItems(val)
+	}
+	return tkh, diags
+}
+
 func tfObjectToTKHRSRestLink(ctx context.Context, recurse bool, planValues types.Object, configValues types.Object) (keyhubmodel.RestLinkable, diag.Diagnostics) {
 	var diags diag.Diagnostics
 	var missingPlanValues = planValues.IsNull() || planValues.IsUnknown()
@@ -1814,6 +1847,8 @@ func tfObjectToTKHRSClientOAuth2Client(ctx context.Context, recurse bool, planVa
 		tflog.Trace(ctx, "Setting SetProfile")
 		tkh.SetProfile(val)
 	}
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["request_uris"]))+" using SetRequestURIs")
+	tkh.SetRequestURIs(tfToStringPointer(planAttrValues["request_uris"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["resource_uris"]))+" using SetResourceURIs")
 	tkh.SetResourceURIs(tfToStringPointer(planAttrValues["resource_uris"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["share_secret_in_vault"]))+" using SetShareSecretInVault")
@@ -1891,6 +1926,8 @@ func tfObjectToTKHRSROClientOAuth2ClientRO(ctx context.Context, recurse bool, pl
 		tflog.Trace(ctx, "Setting SetProfile")
 		tkh.SetProfile(val)
 	}
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["request_uris"]))+" using SetRequestURIs")
+	tkh.SetRequestURIs(tfToStringPointer(planAttrValues["request_uris"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["resource_uris"]))+" using SetResourceURIs")
 	tkh.SetResourceURIs(tfToStringPointer(planAttrValues["resource_uris"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["share_secret_in_vault"]))+" using SetShareSecretInVault")
@@ -2959,6 +2996,8 @@ func tfObjectToTKHRSRODirectoryOIDCDirectoryRO(ctx context.Context, recurse bool
 	_, _ = planAttrValues, configAttrValues
 	var tkh keyhubmodel.DirectoryOIDCDirectoryable
 	tkh = keyhubmodel.NewDirectoryOIDCDirectory()
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["acr_required"]))+" using SetAcrRequired")
+	tkh.SetAcrRequired(tfToBooleanPointer(planAttrValues["acr_required"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["acr_values"]))+" using SetAcrValues")
 	tkh.SetAcrValues(tfToStringPointer(planAttrValues["acr_values"]))
 	{
@@ -3369,6 +3408,12 @@ func tfObjectToTKHRSGroupGroupAccount(ctx context.Context, recurse bool, planVal
 		}
 	}
 	{
+		val, d := tfObjectToTKHRSROProfileAccessProfilePrimerRO(ctx, false, toObjectValue(planAttrValues["access_profile"]), toObjectValue(configAttrValues["access_profile"]))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetAccessProfile")
+		tkh.SetAccessProfile(val)
+	}
+	{
 		val, d := tfObjectToTKHRSRODirectoryAccountDirectoryPrimerRO(ctx, false, toObjectValue(planAttrValues["directory"]), toObjectValue(configAttrValues["directory"]))
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetDirectory")
@@ -3401,6 +3446,20 @@ func tfObjectToTKHRSGroupGroupAccount(ctx context.Context, recurse bool, planVal
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetProvisioningPermissionEndTime")
 		tkh.SetProvisioningPermissionEndTime(val)
+	}
+	{
+		val, d := parseCastPointer(planAttrValues["revocation_pending_reason"].(basetypes.StringValue), keyhubmodel.ParseGroupGroupAccountRevocationPendingReason, func(val any) keyhubmodel.GroupGroupAccountRevocationPendingReason {
+			return *val.(*keyhubmodel.GroupGroupAccountRevocationPendingReason)
+		})
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetRevocationPendingReason")
+		tkh.SetRevocationPendingReason(val)
+	}
+	{
+		val, d := tfToTimePointer(planAttrValues["revocation_pending_since"].(basetypes.StringValue))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetRevocationPendingSince")
+		tkh.SetRevocationPendingSince(val)
 	}
 	{
 		val, d := parseCastPointer(planAttrValues["rights"].(basetypes.StringValue), keyhubmodel.ParseGroupGroupRights, func(val any) keyhubmodel.GroupGroupRights { return *val.(*keyhubmodel.GroupGroupRights) })
@@ -3459,6 +3518,12 @@ func tfObjectToTKHRSROGroupGroupAccountRO(ctx context.Context, recurse bool, pla
 		}
 	}
 	{
+		val, d := tfObjectToTKHRSROProfileAccessProfilePrimerRO(ctx, false, toObjectValue(planAttrValues["access_profile"]), toObjectValue(configAttrValues["access_profile"]))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetAccessProfile")
+		tkh.SetAccessProfile(val)
+	}
+	{
 		val, d := tfObjectToTKHRSRODirectoryAccountDirectoryPrimerRO(ctx, false, toObjectValue(planAttrValues["directory"]), toObjectValue(configAttrValues["directory"]))
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetDirectory")
@@ -3491,6 +3556,20 @@ func tfObjectToTKHRSROGroupGroupAccountRO(ctx context.Context, recurse bool, pla
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetProvisioningPermissionEndTime")
 		tkh.SetProvisioningPermissionEndTime(val)
+	}
+	{
+		val, d := parseCastPointer(planAttrValues["revocation_pending_reason"].(basetypes.StringValue), keyhubmodel.ParseGroupGroupAccountRevocationPendingReason, func(val any) keyhubmodel.GroupGroupAccountRevocationPendingReason {
+			return *val.(*keyhubmodel.GroupGroupAccountRevocationPendingReason)
+		})
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetRevocationPendingReason")
+		tkh.SetRevocationPendingReason(val)
+	}
+	{
+		val, d := tfToTimePointer(planAttrValues["revocation_pending_since"].(basetypes.StringValue))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetRevocationPendingSince")
+		tkh.SetRevocationPendingSince(val)
 	}
 	{
 		val, d := parseCastPointer(planAttrValues["rights"].(basetypes.StringValue), keyhubmodel.ParseGroupGroupRights, func(val any) keyhubmodel.GroupGroupRights { return *val.(*keyhubmodel.GroupGroupRights) })
@@ -5886,10 +5965,24 @@ func tfObjectToTKHRSROIdentityAccountAttributeRuleRO(ctx context.Context, recurs
 	}
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["default_value"]))+" using SetDefaultValue")
 	tkh.SetDefaultValue(tfToStringPointer(planAttrValues["default_value"]))
+	{
+		val, d := tfObjectToTKHRSROIdentityEmploymentAttributeDefinitionPrimerRO(ctx, false, toObjectValue(planAttrValues["employment_attribute"]), toObjectValue(configAttrValues["employment_attribute"]))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetEmploymentAttribute")
+		tkh.SetEmploymentAttribute(val)
+	}
+	{
+		val, d := parseCastPointer(planAttrValues["employment_field"].(basetypes.StringValue), keyhubmodel.ParseIdentityEmploymentField, func(val any) keyhubmodel.IdentityEmploymentField { return *val.(*keyhubmodel.IdentityEmploymentField) })
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetEmploymentField")
+		tkh.SetEmploymentField(val)
+	}
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["exclusive"]))+" using SetExclusive")
 	tkh.SetExclusive(tfToBooleanPointer(planAttrValues["exclusive"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_directory"])))+" using SetPriorityDirectory")
 	tkh.SetPriorityDirectory(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_directory"])))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_employment"])))+" using SetPriorityEmployment")
+	tkh.SetPriorityEmployment(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_employment"])))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_external_source"])))+" using SetPriorityExternalSource")
 	tkh.SetPriorityExternalSource(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_external_source"])))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["priority_formula"])))+" using SetPriorityFormula")
@@ -5970,6 +6063,53 @@ func tfObjectToTKHRSROIdentityAccountAttributeRule_additionalObjectsRO(ctx conte
 		tflog.Trace(ctx, "Setting SetAudit")
 		tkh.SetAudit(val)
 	}
+	return tkh, diags
+}
+
+func tfObjectToTKHRSROIdentityEmploymentAttributeDefinitionPrimerRO(ctx context.Context, recurse bool, planValues types.Object, configValues types.Object) (keyhubmodel.IdentityEmploymentAttributeDefinitionPrimerable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var missingPlanValues = planValues.IsNull() || planValues.IsUnknown()
+	var missingConfigValues = configValues.IsNull() || configValues.IsUnknown()
+	if missingPlanValues && missingConfigValues {
+		return nil, diags
+	}
+	planAttrValues := make(map[string]attr.Value)
+	if !missingPlanValues {
+		planAttrValues = planValues.Attributes()
+	}
+	configAttrValues := make(map[string]attr.Value)
+	if !missingConfigValues {
+		configAttrValues = configValues.Attributes()
+	}
+
+	// avoids the "declared but not used" compiler errors since we don't know beforehand which one we need
+	_, _ = planAttrValues, configAttrValues
+	var tkh keyhubmodel.IdentityEmploymentAttributeDefinitionPrimerable
+	tkh = keyhubmodel.NewIdentityEmploymentAttributeDefinitionPrimer()
+	{
+		val, d := tfToSliceListBinary(toListValue(planAttrValues["links"]), toListValue(configAttrValues["links"]), func(planValue attr.Value, configValue attr.Value, diags *diag.Diagnostics) keyhubmodel.RestLinkable {
+			tkh, d := tfObjectToTKHRSRORestLinkRO(ctx, recurse, toObjectValue(planValue), toObjectValue(configValue))
+			diags.Append(d...)
+			return tkh
+		})
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetLinks")
+		tkh.SetLinks(val)
+	}
+	{
+		val, d := tfToSliceListBinary(toListValue(planAttrValues["permissions"]), toListValue(configAttrValues["permissions"]), func(planValue attr.Value, configValue attr.Value, diags *diag.Diagnostics) keyhubmodel.AuthPermissionable {
+			tkh, d := tfObjectToTKHRSROAuthPermissionRO(ctx, recurse, toObjectValue(planValue), toObjectValue(configValue))
+			diags.Append(d...)
+			return tkh
+		})
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetPermissions")
+		tkh.SetPermissions(val)
+	}
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["name"]))+" using SetName")
+	tkh.SetName(tfToStringPointer(planAttrValues["name"]))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["uuid"]))+" using SetUuid")
+	tkh.SetUuid(tfToStringPointer(planAttrValues["uuid"]))
 	return tkh, diags
 }
 
@@ -6064,6 +6204,12 @@ func tfObjectToTKHRSROItsmItsmSystemRO(ctx context.Context, recurse bool, planVa
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetTrustedCertificate")
 		tkh.SetTrustedCertificate(val)
+	}
+	{
+		val, d := tfObjectToTKHRSROItsmItsmSystem_workflowMaxAgeRO(ctx, false, toObjectValue(planAttrValues["workflow_max_age"]), toObjectValue(configAttrValues["workflow_max_age"]))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetWorkflowMaxAge")
+		tkh.SetWorkflowMaxAge(val)
 	}
 	if recurse {
 		{
@@ -6194,6 +6340,35 @@ func tfObjectToTKHRSROItsmItsmSystem_additionalObjectsRO(ctx context.Context, re
 		tflog.Trace(ctx, "Setting SetAudit")
 		tkh.SetAudit(val)
 	}
+	return tkh, diags
+}
+
+func tfObjectToTKHRSROItsmItsmSystem_workflowMaxAgeRO(ctx context.Context, recurse bool, planValues types.Object, configValues types.Object) (keyhubmodel.ItsmItsmSystem_workflowMaxAgeable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var missingPlanValues = planValues.IsNull() || planValues.IsUnknown()
+	var missingConfigValues = configValues.IsNull() || configValues.IsUnknown()
+	if missingPlanValues && missingConfigValues {
+		return nil, diags
+	}
+	planAttrValues := make(map[string]attr.Value)
+	if !missingPlanValues {
+		planAttrValues = planValues.Attributes()
+	}
+	configAttrValues := make(map[string]attr.Value)
+	if !missingConfigValues {
+		configAttrValues = configValues.Attributes()
+	}
+
+	// avoids the "declared but not used" compiler errors since we don't know beforehand which one we need
+	_, _ = planAttrValues, configAttrValues
+	var tkh keyhubmodel.ItsmItsmSystem_workflowMaxAgeable
+	tkh = keyhubmodel.NewItsmItsmSystem_workflowMaxAge()
+	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["days"])))+" using SetDays")
+	tkh.SetDays(int64PToInt32P(tfToInt64Pointer(planAttrValues["days"])))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["months"])))+" using SetMonths")
+	tkh.SetMonths(int64PToInt32P(tfToInt64Pointer(planAttrValues["months"])))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["years"])))+" using SetYears")
+	tkh.SetYears(int64PToInt32P(tfToInt64Pointer(planAttrValues["years"])))
 	return tkh, diags
 }
 
@@ -6997,6 +7172,8 @@ func tfObjectToTKHRSMiscAttributeCustomization(ctx context.Context, recurse bool
 	}
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["name"]))+" using SetName")
 	tkh.SetName(tfToStringPointer(planAttrValues["name"]))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["omit"]))+" using SetOmit")
+	tkh.SetOmit(tfToBooleanPointer(planAttrValues["omit"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["script"]))+" using SetScript")
 	tkh.SetScript(tfToStringPointer(planAttrValues["script"]))
 	return tkh, diags
@@ -7030,6 +7207,8 @@ func tfObjectToTKHRSROMiscAttributeCustomizationRO(ctx context.Context, recurse 
 	}
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["name"]))+" using SetName")
 	tkh.SetName(tfToStringPointer(planAttrValues["name"]))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["omit"]))+" using SetOmit")
+	tkh.SetOmit(tfToBooleanPointer(planAttrValues["omit"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["script"]))+" using SetScript")
 	tkh.SetScript(tfToStringPointer(planAttrValues["script"]))
 	return tkh, diags
@@ -7145,6 +7324,14 @@ func tfObjectToTKHRSROOrganizationClientApplicationOrganizationalUnitRO(ctx cont
 			tkh.SetTypeEscaped(dtype)
 		}
 	}
+	if recurse {
+		{
+			val, d := tfObjectToTKHRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(ctx, false, planValues, configValues)
+			diags.Append(d...)
+			tflog.Trace(ctx, "Setting SetAdditionalObjects")
+			tkh.SetAdditionalObjects(val)
+		}
+	}
 	return tkh, diags
 }
 
@@ -7177,6 +7364,35 @@ func tfObjectToTKHRSROOrganizationClientApplicationOrganizationalUnitLinkableWra
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetItems")
 		tkh.SetItems(val)
+	}
+	return tkh, diags
+}
+
+func tfObjectToTKHRSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(ctx context.Context, recurse bool, planValues types.Object, configValues types.Object) (keyhubmodel.OrganizationClientApplicationOrganizationalUnit_additionalObjectsable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	var missingPlanValues = planValues.IsNull() || planValues.IsUnknown()
+	var missingConfigValues = configValues.IsNull() || configValues.IsUnknown()
+	if missingPlanValues && missingConfigValues {
+		return nil, diags
+	}
+	planAttrValues := make(map[string]attr.Value)
+	if !missingPlanValues {
+		planAttrValues = planValues.Attributes()
+	}
+	configAttrValues := make(map[string]attr.Value)
+	if !missingConfigValues {
+		configAttrValues = configValues.Attributes()
+	}
+
+	// avoids the "declared but not used" compiler errors since we don't know beforehand which one we need
+	_, _ = planAttrValues, configAttrValues
+	var tkh keyhubmodel.OrganizationClientApplicationOrganizationalUnit_additionalObjectsable
+	tkh = keyhubmodel.NewOrganizationClientApplicationOrganizationalUnit_additionalObjects()
+	{
+		val, d := tfObjectToTKHRSROAuditInfoRO(ctx, recurse, toObjectValue(planAttrValues["audit"]), toObjectValue(configAttrValues["audit"]))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetAudit")
+		tkh.SetAudit(val)
 	}
 	return tkh, diags
 }
@@ -7946,6 +8162,14 @@ func tfObjectToTKHRSROProfileAccessProfileGroupRO(ctx context.Context, recurse b
 		tflog.Trace(ctx, "Setting SetGroup")
 		tkh.SetGroup(val)
 	}
+	{
+		val, d := parseCastPointer(planAttrValues["revocation"].(basetypes.StringValue), keyhubmodel.ParseProfileAccessProfileGroupRevocation, func(val any) keyhubmodel.ProfileAccessProfileGroupRevocation {
+			return *val.(*keyhubmodel.ProfileAccessProfileGroupRevocation)
+		})
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetRevocation")
+		tkh.SetRevocation(val)
+	}
 	if recurse {
 		{
 			val, d := tfObjectToTKHRSROProfileAccessProfileGroup_additionalObjectsRO(ctx, false, planValues, configValues)
@@ -8015,6 +8239,12 @@ func tfObjectToTKHRSROProfileAccessProfileGroup_additionalObjectsRO(ctx context.
 		diags.Append(d...)
 		tflog.Trace(ctx, "Setting SetAudit")
 		tkh.SetAudit(val)
+	}
+	{
+		val, d := tfObjectToTKHRSRONonLinkableWrapperRO(ctx, recurse, toObjectValue(planAttrValues["pending_revocations"]), toObjectValue(configAttrValues["pending_revocations"]))
+		diags.Append(d...)
+		tflog.Trace(ctx, "Setting SetPendingRevocations")
+		tkh.SetPendingRevocations(val)
 	}
 	return tkh, diags
 }
@@ -9458,6 +9688,8 @@ func tfObjectToTKHRSROProvisioningProvisionedAzureTenantRO(ctx context.Context, 
 	tkh.SetIdpDomain(tfToStringPointer(planAttrValues["idp_domain"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["tenant"]))+" using SetTenant")
 	tkh.SetTenant(tfToStringPointer(planAttrValues["tenant"]))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["upload_teams_direct_routing_numbers"]))+" using SetUploadTeamsDirectRoutingNumbers")
+	tkh.SetUploadTeamsDirectRoutingNumbers(tfToBooleanPointer(planAttrValues["upload_teams_direct_routing_numbers"]))
 	return tkh, diags
 }
 
@@ -9757,6 +9989,8 @@ func tfObjectToTKHRSROProvisioningProvisionedSCIMRO(ctx context.Context, recurse
 	tkh.SetConnectorConfiguration(tfToStringPointer(planAttrValues["connector_configuration"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["connector_target_url"]))+" using SetConnectorTargetUrl")
 	tkh.SetConnectorTargetUrl(tfToStringPointer(planAttrValues["connector_target_url"]))
+	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["create_inactive_users_supported"]))+" using SetCreateInactiveUsersSupported")
+	tkh.SetCreateInactiveUsersSupported(tfToBooleanPointer(planAttrValues["create_inactive_users_supported"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["cursor_based_pagination"]))+" using SetCursorBasedPagination")
 	tkh.SetCursorBasedPagination(tfToBooleanPointer(planAttrValues["cursor_based_pagination"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["custom_header_name"]))+" using SetCustomHeaderName")
@@ -11066,8 +11300,6 @@ func tfObjectToTKHRSROVaultPasswordMetadataRO(ctx context.Context, recurse bool,
 	tkh.SetDictionary(tfToBooleanPointer(planAttrValues["dictionary"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToBooleanPointer(planAttrValues["duplicate"]))+" using SetDuplicate")
 	tkh.SetDuplicate(tfToBooleanPointer(planAttrValues["duplicate"]))
-	tflog.Trace(ctx, "Setting "+litter.Sdump(tfToStringPointer(planAttrValues["hash"]))+" using SetHash")
-	tkh.SetHash(tfToStringPointer(planAttrValues["hash"]))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["length"])))+" using SetLength")
 	tkh.SetLength(int64PToInt32P(tfToInt64Pointer(planAttrValues["length"])))
 	tflog.Trace(ctx, "Setting "+litter.Sdump(int64PToInt32P(tfToInt64Pointer(planAttrValues["lower_count"])))+" using SetLowerCount")

@@ -37,6 +37,10 @@ func fillDataStructFromTFObjectDSNonLinkable(data *nonLinkableDataDS, obj types.
 func fillDataStructFromTFObjectDSRONonLinkableRO(data *nonLinkableDataDSRO, obj types.Object) {
 }
 
+func fillDataStructFromTFObjectDSRONonLinkableWrapperRO(data *nonLinkableWrapperDataDSRO, obj types.Object) {
+	data.NonLinkableItems = obj.Attributes()["non_linkable_items"].(basetypes.ListValue)
+}
+
 func fillDataStructFromTFObjectDSRestLink(data *restLinkDataDS, obj types.Object) {
 	data.Href = obj.Attributes()["href"].(basetypes.StringValue)
 	data.ID = obj.Attributes()["id"].(basetypes.Int64Value)
@@ -149,9 +153,17 @@ func fillDataStructFromTFObjectDSAuthAccount(data *authAccountDataDS, obj types.
 }
 
 func fillDataStructFromTFObjectDSROAuthAccountEmploymentRO(data *authAccountEmploymentDataDSRO, obj types.Object) {
+	data.Attributes = obj.Attributes()["attributes"].(basetypes.ListValue)
 	data.Code = obj.Attributes()["code"].(basetypes.StringValue)
 	data.EndDate = obj.Attributes()["end_date"].(basetypes.StringValue)
 	data.StartDate = obj.Attributes()["start_date"].(basetypes.StringValue)
+}
+
+func fillDataStructFromTFObjectDSROAuthAccountEmploymentAttributeValueRO(data *authAccountEmploymentAttributeValueDataDSRO, obj types.Object) {
+	data.Context = obj.Attributes()["context"].(basetypes.StringValue)
+	data.Definition = obj.Attributes()["definition"].(basetypes.ObjectValue)
+	data.Status = obj.Attributes()["status"].(basetypes.StringValue)
+	data.Value = obj.Attributes()["value"].(basetypes.StringValue)
 }
 
 func fillDataStructFromTFObjectDSROAuthAccountIdentitySourceRO(data *authAccountIdentitySourceDataDSRO, obj types.Object) {
@@ -165,6 +177,7 @@ func fillDataStructFromTFObjectDSROAuthAccountIdentitySourceRO(data *authAccount
 }
 
 func fillDataStructFromTFObjectDSROAuthAccountIdentitySourcesRO(data *authAccountIdentitySourcesDataDSRO, obj types.Object) {
+	data.HistoryAvailable = obj.Attributes()["history_available"].(basetypes.BoolValue)
 	data.Items = obj.Attributes()["items"].(basetypes.ListValue)
 }
 
@@ -425,6 +438,7 @@ func fillDataStructFromTFObjectDSClientOAuth2Client(data *clientOAuth2ClientData
 	data.IDTokenClaims = obj.Attributes()["id_token_claims"].(basetypes.StringValue)
 	data.InitiateLoginURI = obj.Attributes()["initiate_login_uri"].(basetypes.StringValue)
 	data.Profile = obj.Attributes()["profile"].(basetypes.StringValue)
+	data.RequestURIs = obj.Attributes()["request_uris"].(basetypes.StringValue)
 	data.ResourceURIs = obj.Attributes()["resource_uris"].(basetypes.StringValue)
 	data.ShareSecretInVault = obj.Attributes()["share_secret_in_vault"].(basetypes.BoolValue)
 	data.SharedSecret = obj.Attributes()["shared_secret"].(basetypes.ObjectValue)
@@ -442,6 +456,7 @@ func fillDataStructFromTFObjectDSROClientOAuth2ClientRO(data *clientOAuth2Client
 	data.IDTokenClaims = obj.Attributes()["id_token_claims"].(basetypes.StringValue)
 	data.InitiateLoginURI = obj.Attributes()["initiate_login_uri"].(basetypes.StringValue)
 	data.Profile = obj.Attributes()["profile"].(basetypes.StringValue)
+	data.RequestURIs = obj.Attributes()["request_uris"].(basetypes.StringValue)
 	data.ResourceURIs = obj.Attributes()["resource_uris"].(basetypes.StringValue)
 	data.ShareSecretInVault = obj.Attributes()["share_secret_in_vault"].(basetypes.BoolValue)
 	data.SharedSecret = obj.Attributes()["shared_secret"].(basetypes.ObjectValue)
@@ -677,6 +692,7 @@ func fillDataStructFromTFObjectDSRODirectoryMaintenanceDirectoryRO(data *directo
 }
 
 func fillDataStructFromTFObjectDSDirectoryOIDCDirectory(data *directoryOIDCDirectoryDataDS, obj types.Object) {
+	data.AcrRequired = obj.Attributes()["acr_required"].(basetypes.BoolValue)
 	data.AcrValues = obj.Attributes()["acr_values"].(basetypes.StringValue)
 	data.Attributes = obj.Attributes()["attributes"].(basetypes.ListValue)
 	data.ClientID = obj.Attributes()["client_id"].(basetypes.StringValue)
@@ -691,6 +707,7 @@ func fillDataStructFromTFObjectDSDirectoryOIDCDirectory(data *directoryOIDCDirec
 }
 
 func fillDataStructFromTFObjectDSRODirectoryOIDCDirectoryRO(data *directoryOIDCDirectoryDataDSRO, obj types.Object) {
+	data.AcrRequired = obj.Attributes()["acr_required"].(basetypes.BoolValue)
 	data.AcrValues = obj.Attributes()["acr_values"].(basetypes.StringValue)
 	data.Attributes = obj.Attributes()["attributes"].(basetypes.ListValue)
 	data.ClientID = obj.Attributes()["client_id"].(basetypes.StringValue)
@@ -718,12 +735,15 @@ func fillDataStructFromTFObjectDSROGroupAccountGroupRO(data *groupAccountGroupDa
 	data.OrganizationalUnit = obj.Attributes()["organizational_unit"].(basetypes.ObjectValue)
 	data.UUID = obj.Attributes()["uuid"].(basetypes.StringValue)
 	data.Additional = obj.Attributes()["additional"].(basetypes.ListValue)
+	data.AccessProfile = obj.Attributes()["access_profile"].(basetypes.ObjectValue)
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
 	data.Vault = obj.Attributes()["vault"].(basetypes.ObjectValue)
 	data.EndDate = obj.Attributes()["end_date"].(basetypes.StringValue)
 	data.Folder = obj.Attributes()["folder"].(basetypes.ObjectValue)
 	data.LastUsed = obj.Attributes()["last_used"].(basetypes.StringValue)
 	data.ProvisioningEndTime = obj.Attributes()["provisioning_end_time"].(basetypes.StringValue)
+	data.RevocationPendingReason = obj.Attributes()["revocation_pending_reason"].(basetypes.StringValue)
+	data.RevocationPendingSince = obj.Attributes()["revocation_pending_since"].(basetypes.StringValue)
 	data.Rights = obj.Attributes()["rights"].(basetypes.StringValue)
 	data.VisibleForProvisioning = obj.Attributes()["visible_for_provisioning"].(basetypes.BoolValue)
 }
@@ -879,6 +899,7 @@ func fillDataStructFromTFObjectDSGroupGroupAccount(data *groupGroupAccountDataDS
 	data.UUID = obj.Attributes()["uuid"].(basetypes.StringValue)
 	data.Validity = obj.Attributes()["validity"].(basetypes.StringValue)
 	data.Additional = obj.Attributes()["additional"].(basetypes.ListValue)
+	data.AccessProfile = obj.Attributes()["access_profile"].(basetypes.ObjectValue)
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
 	data.Directory = obj.Attributes()["directory"].(basetypes.ObjectValue)
 	data.DisconnectedNested = obj.Attributes()["disconnected_nested"].(basetypes.BoolValue)
@@ -887,6 +908,8 @@ func fillDataStructFromTFObjectDSGroupGroupAccount(data *groupGroupAccountDataDS
 	data.Nested = obj.Attributes()["nested"].(basetypes.BoolValue)
 	data.ProvisioningEndTime = obj.Attributes()["provisioning_end_time"].(basetypes.StringValue)
 	data.ProvisioningPermissionEndTime = obj.Attributes()["provisioning_permission_end_time"].(basetypes.StringValue)
+	data.RevocationPendingReason = obj.Attributes()["revocation_pending_reason"].(basetypes.StringValue)
+	data.RevocationPendingSince = obj.Attributes()["revocation_pending_since"].(basetypes.StringValue)
 	data.Rights = obj.Attributes()["rights"].(basetypes.StringValue)
 	data.TwoFactorStatus = obj.Attributes()["two_factor_status"].(basetypes.StringValue)
 	data.VisibleForProvisioning = obj.Attributes()["visible_for_provisioning"].(basetypes.BoolValue)
@@ -901,6 +924,7 @@ func fillDataStructFromTFObjectDSROGroupGroupAccountRO(data *groupGroupAccountDa
 	data.UUID = obj.Attributes()["uuid"].(basetypes.StringValue)
 	data.Validity = obj.Attributes()["validity"].(basetypes.StringValue)
 	data.Additional = obj.Attributes()["additional"].(basetypes.ListValue)
+	data.AccessProfile = obj.Attributes()["access_profile"].(basetypes.ObjectValue)
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
 	data.Directory = obj.Attributes()["directory"].(basetypes.ObjectValue)
 	data.DisconnectedNested = obj.Attributes()["disconnected_nested"].(basetypes.BoolValue)
@@ -909,6 +933,8 @@ func fillDataStructFromTFObjectDSROGroupGroupAccountRO(data *groupGroupAccountDa
 	data.Nested = obj.Attributes()["nested"].(basetypes.BoolValue)
 	data.ProvisioningEndTime = obj.Attributes()["provisioning_end_time"].(basetypes.StringValue)
 	data.ProvisioningPermissionEndTime = obj.Attributes()["provisioning_permission_end_time"].(basetypes.StringValue)
+	data.RevocationPendingReason = obj.Attributes()["revocation_pending_reason"].(basetypes.StringValue)
+	data.RevocationPendingSince = obj.Attributes()["revocation_pending_since"].(basetypes.StringValue)
 	data.Rights = obj.Attributes()["rights"].(basetypes.StringValue)
 	data.TwoFactorStatus = obj.Attributes()["two_factor_status"].(basetypes.StringValue)
 	data.VisibleForProvisioning = obj.Attributes()["visible_for_provisioning"].(basetypes.BoolValue)
@@ -1277,8 +1303,11 @@ func fillDataStructFromTFObjectDSROIdentityAccountAttributeRuleRO(data *identity
 	data.AllowSelfService = obj.Attributes()["allow_self_service"].(basetypes.BoolValue)
 	data.Attribute = obj.Attributes()["attribute"].(basetypes.ObjectValue)
 	data.DefaultValue = obj.Attributes()["default_value"].(basetypes.StringValue)
+	data.EmploymentAttribute = obj.Attributes()["employment_attribute"].(basetypes.ObjectValue)
+	data.EmploymentField = obj.Attributes()["employment_field"].(basetypes.StringValue)
 	data.Exclusive = obj.Attributes()["exclusive"].(basetypes.BoolValue)
 	data.PriorityDirectory = obj.Attributes()["priority_directory"].(basetypes.Int64Value)
+	data.PriorityEmployment = obj.Attributes()["priority_employment"].(basetypes.Int64Value)
 	data.PriorityExternalSource = obj.Attributes()["priority_external_source"].(basetypes.Int64Value)
 	data.PriorityFormula = obj.Attributes()["priority_formula"].(basetypes.Int64Value)
 	data.PrioritySCIM = obj.Attributes()["priority_scim"].(basetypes.Int64Value)
@@ -1291,6 +1320,30 @@ func fillDataStructFromTFObjectDSROIdentityAccountAttributeRuleLinkableWrapperRO
 }
 
 func fillDataStructFromTFObjectDSROIdentityAccountAttributeRule_additionalObjectsRO(data *identityAccountAttributeRule_additionalObjectsDataDSRO, obj types.Object) {
+	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
+}
+
+func fillDataStructFromTFObjectDSROIdentityEmploymentAttributeDefinitionRO(data *identityEmploymentAttributeDefinitionDataDSRO, obj types.Object) {
+	data.Links = obj.Attributes()["links"].(basetypes.ListValue)
+	data.Permissions = obj.Attributes()["permissions"].(basetypes.ListValue)
+	data.Name = obj.Attributes()["name"].(basetypes.StringValue)
+	data.UUID = obj.Attributes()["uuid"].(basetypes.StringValue)
+	data.Additional = obj.Attributes()["additional"].(basetypes.ListValue)
+	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
+	data.Format = obj.Attributes()["format"].(basetypes.StringValue)
+	data.List = obj.Attributes()["list"].(basetypes.BoolValue)
+	data.Properties = obj.Attributes()["properties"].(basetypes.ListValue)
+	data.PropertyHandling = obj.Attributes()["property_handling"].(basetypes.StringValue)
+}
+
+func fillDataStructFromTFObjectDSROIdentityEmploymentAttributeDefinitionPrimerRO(data *identityEmploymentAttributeDefinitionPrimerDataDSRO, obj types.Object) {
+	data.Links = obj.Attributes()["links"].(basetypes.ListValue)
+	data.Permissions = obj.Attributes()["permissions"].(basetypes.ListValue)
+	data.Name = obj.Attributes()["name"].(basetypes.StringValue)
+	data.UUID = obj.Attributes()["uuid"].(basetypes.StringValue)
+}
+
+func fillDataStructFromTFObjectDSROIdentityEmploymentAttributeDefinition_additionalObjectsRO(data *identityEmploymentAttributeDefinition_additionalObjectsDataDSRO, obj types.Object) {
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
 }
 
@@ -1325,6 +1378,7 @@ func fillDataStructFromTFObjectDSROItsmItsmSystemRO(data *itsmItsmSystemDataDSRO
 	data.TechnicalAdministrator = obj.Attributes()["technical_administrator"].(basetypes.ObjectValue)
 	data.TLS = obj.Attributes()["tls"].(basetypes.StringValue)
 	data.TrustedCertificate = obj.Attributes()["trusted_certificate"].(basetypes.ObjectValue)
+	data.WorkflowMaxAge = obj.Attributes()["workflow_max_age"].(basetypes.ObjectValue)
 }
 
 func fillDataStructFromTFObjectDSROItsmItsmSystemLinkableWrapperRO(data *itsmItsmSystemLinkableWrapperDataDSRO, obj types.Object) {
@@ -1344,6 +1398,12 @@ func fillDataStructFromTFObjectDSROItsmItsmSystemPrimerRO(data *itsmItsmSystemPr
 
 func fillDataStructFromTFObjectDSROItsmItsmSystem_additionalObjectsRO(data *itsmItsmSystem_additionalObjectsDataDSRO, obj types.Object) {
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
+}
+
+func fillDataStructFromTFObjectDSROItsmItsmSystem_workflowMaxAgeRO(data *itsmItsmSystem_workflowMaxAgeDataDSRO, obj types.Object) {
+	data.Days = obj.Attributes()["days"].(basetypes.Int64Value)
+	data.Months = obj.Attributes()["months"].(basetypes.Int64Value)
+	data.Years = obj.Attributes()["years"].(basetypes.Int64Value)
 }
 
 func fillDataStructFromTFObjectDSROItsmItsmWorkflowTypeRO(data *itsmItsmWorkflowTypeDataDSRO, obj types.Object) {
@@ -1463,12 +1523,14 @@ func fillDataStructFromTFObjectDSROMarkItemMarkersRO(data *markItemMarkersDataDS
 func fillDataStructFromTFObjectDSMiscAttributeCustomization(data *miscAttributeCustomizationDataDS, obj types.Object) {
 	data.AttributeDefinition = obj.Attributes()["attribute_definition"].(basetypes.ObjectValue)
 	data.Name = obj.Attributes()["name"].(basetypes.StringValue)
+	data.Omit = obj.Attributes()["omit"].(basetypes.BoolValue)
 	data.Script = obj.Attributes()["script"].(basetypes.StringValue)
 }
 
 func fillDataStructFromTFObjectDSROMiscAttributeCustomizationRO(data *miscAttributeCustomizationDataDSRO, obj types.Object) {
 	data.AttributeDefinition = obj.Attributes()["attribute_definition"].(basetypes.ObjectValue)
 	data.Name = obj.Attributes()["name"].(basetypes.StringValue)
+	data.Omit = obj.Attributes()["omit"].(basetypes.BoolValue)
 	data.Script = obj.Attributes()["script"].(basetypes.StringValue)
 }
 
@@ -1477,10 +1539,16 @@ func fillDataStructFromTFObjectDSROOrganizationClientApplicationOrganizationalUn
 	data.Permissions = obj.Attributes()["permissions"].(basetypes.ListValue)
 	data.Name = obj.Attributes()["name"].(basetypes.StringValue)
 	data.UUID = obj.Attributes()["uuid"].(basetypes.StringValue)
+	data.Additional = obj.Attributes()["additional"].(basetypes.ListValue)
+	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
 }
 
 func fillDataStructFromTFObjectDSROOrganizationClientApplicationOrganizationalUnitLinkableWrapperRO(data *organizationClientApplicationOrganizationalUnitLinkableWrapperDataDSRO, obj types.Object) {
 	data.Items = obj.Attributes()["items"].(basetypes.ListValue)
+}
+
+func fillDataStructFromTFObjectDSROOrganizationClientApplicationOrganizationalUnit_additionalObjectsRO(data *organizationClientApplicationOrganizationalUnit_additionalObjectsDataDSRO, obj types.Object) {
+	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
 }
 
 func fillDataStructFromTFObjectDSOrganizationOrganizationalUnit(data *organizationOrganizationalUnitDataDS, obj types.Object) {
@@ -1624,7 +1692,9 @@ func fillDataStructFromTFObjectDSROProfileAccessProfileGroupRO(data *profileAcce
 	data.Additional = obj.Attributes()["additional"].(basetypes.ListValue)
 	data.AccessProfile = obj.Attributes()["access_profile"].(basetypes.ObjectValue)
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
+	data.PendingRevocations = obj.Attributes()["pending_revocations"].(basetypes.ObjectValue)
 	data.Group = obj.Attributes()["group"].(basetypes.ObjectValue)
+	data.Revocation = obj.Attributes()["revocation"].(basetypes.StringValue)
 }
 
 func fillDataStructFromTFObjectDSROProfileAccessProfileGroupLinkableWrapperRO(data *profileAccessProfileGroupLinkableWrapperDataDSRO, obj types.Object) {
@@ -1633,6 +1703,7 @@ func fillDataStructFromTFObjectDSROProfileAccessProfileGroupLinkableWrapperRO(da
 
 func fillDataStructFromTFObjectDSROProfileAccessProfileGroup_additionalObjectsRO(data *profileAccessProfileGroup_additionalObjectsDataDSRO, obj types.Object) {
 	data.Audit = obj.Attributes()["audit"].(basetypes.ObjectValue)
+	data.PendingRevocations = obj.Attributes()["pending_revocations"].(basetypes.ObjectValue)
 }
 
 func fillDataStructFromTFObjectDSROProfileAccessProfileItsmWorkflowTypeRO(data *profileAccessProfileItsmWorkflowTypeDataDSRO, obj types.Object) {
@@ -1887,6 +1958,7 @@ func fillDataStructFromTFObjectDSProvisioningProvisionedAzureTenant(data *provis
 	data.ClientSecret = obj.Attributes()["client_secret"].(basetypes.StringValue)
 	data.IDpDomain = obj.Attributes()["idp_domain"].(basetypes.StringValue)
 	data.Tenant = obj.Attributes()["tenant"].(basetypes.StringValue)
+	data.UploadTeamsDirectRoutingNumbers = obj.Attributes()["upload_teams_direct_routing_numbers"].(basetypes.BoolValue)
 }
 
 func fillDataStructFromTFObjectDSROProvisioningProvisionedAzureTenantRO(data *provisioningProvisionedAzureTenantDataDSRO, obj types.Object) {
@@ -1895,6 +1967,7 @@ func fillDataStructFromTFObjectDSROProvisioningProvisionedAzureTenantRO(data *pr
 	data.ClientSecret = obj.Attributes()["client_secret"].(basetypes.StringValue)
 	data.IDpDomain = obj.Attributes()["idp_domain"].(basetypes.StringValue)
 	data.Tenant = obj.Attributes()["tenant"].(basetypes.StringValue)
+	data.UploadTeamsDirectRoutingNumbers = obj.Attributes()["upload_teams_direct_routing_numbers"].(basetypes.BoolValue)
 }
 
 func fillDataStructFromTFObjectDSProvisioningProvisionedInternalLDAP(data *provisioningProvisionedInternalLDAPDataDS, obj types.Object) {
@@ -1996,6 +2069,7 @@ func fillDataStructFromTFObjectDSProvisioningProvisionedSCIM(data *provisioningP
 	data.ConnectorAuthentication = obj.Attributes()["connector_authentication"].(basetypes.StringValue)
 	data.ConnectorConfiguration = obj.Attributes()["connector_configuration"].(basetypes.StringValue)
 	data.ConnectorTargetURL = obj.Attributes()["connector_target_url"].(basetypes.StringValue)
+	data.CreateInactiveUsersSupported = obj.Attributes()["create_inactive_users_supported"].(basetypes.BoolValue)
 	data.CursorBasedPagination = obj.Attributes()["cursor_based_pagination"].(basetypes.BoolValue)
 	data.CustomHeaderName = obj.Attributes()["custom_header_name"].(basetypes.StringValue)
 	data.CustomHeaderValue = obj.Attributes()["custom_header_value"].(basetypes.StringValue)
@@ -2024,6 +2098,7 @@ func fillDataStructFromTFObjectDSROProvisioningProvisionedSCIMRO(data *provision
 	data.ConnectorAuthentication = obj.Attributes()["connector_authentication"].(basetypes.StringValue)
 	data.ConnectorConfiguration = obj.Attributes()["connector_configuration"].(basetypes.StringValue)
 	data.ConnectorTargetURL = obj.Attributes()["connector_target_url"].(basetypes.StringValue)
+	data.CreateInactiveUsersSupported = obj.Attributes()["create_inactive_users_supported"].(basetypes.BoolValue)
 	data.CursorBasedPagination = obj.Attributes()["cursor_based_pagination"].(basetypes.BoolValue)
 	data.CustomHeaderName = obj.Attributes()["custom_header_name"].(basetypes.StringValue)
 	data.CustomHeaderValue = obj.Attributes()["custom_header_value"].(basetypes.StringValue)
@@ -2325,7 +2400,6 @@ func fillDataStructFromTFObjectDSROServiceaccountServiceAccount_additionalObject
 func fillDataStructFromTFObjectDSROVaultPasswordMetadataRO(data *vaultPasswordMetadataDataDSRO, obj types.Object) {
 	data.Dictionary = obj.Attributes()["dictionary"].(basetypes.BoolValue)
 	data.Duplicate = obj.Attributes()["duplicate"].(basetypes.BoolValue)
-	data.Hash = obj.Attributes()["hash"].(basetypes.StringValue)
 	data.Length = obj.Attributes()["length"].(basetypes.Int64Value)
 	data.LowerCount = obj.Attributes()["lower_count"].(basetypes.Int64Value)
 	data.NumberCount = obj.Attributes()["number_count"].(basetypes.Int64Value)
